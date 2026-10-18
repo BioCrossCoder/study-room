@@ -11,9 +11,11 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.10",
     "@heroui/react": "catalog:",
     "@heroui/styles": "catalog:",
     "@internationalized/date": "catalog:",
+    "better-auth": "catalog:",
     "common": "workspace:*",
     "dotenv": "catalog:",
     "drizzle-orm": "1.0.0-rc.4",

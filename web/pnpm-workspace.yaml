@@ -25,3 +25,4 @@ catalog:
   dotenv: ^17.4.2
   eslint: ^9
   tsx: ^4.23.13
+  better-auth: ^1.7.10

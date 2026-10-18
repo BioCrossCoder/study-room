@@ -2,11 +2,18 @@
 
 import type { AnnotationType } from "@/models/types";
 import type { LucideIcon } from "lucide-react";
-import { ArrowLeftRight, MessageSquareText, Minus, Plus } from "lucide-react";
+import {
+  ArrowLeftRight,
+  ArrowLeftToLine,
+  ArrowRightToLine,
+  MessageSquareText,
+  Minus,
+} from "lucide-react";
 
 const TYPE_ICONS = {
   replace: ArrowLeftRight,
-  append: Plus,
+  append: ArrowRightToLine,
+  insert: ArrowLeftToLine,
   remove: Minus,
   explain: MessageSquareText,
 } satisfies Record<AnnotationType, LucideIcon>;

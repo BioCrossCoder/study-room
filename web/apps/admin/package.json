@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_USE_ENV_PROXY=1 next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -15,6 +15,7 @@
     "@heroui/react": "catalog:",
     "@heroui/styles": "catalog:",
     "@internationalized/date": "catalog:",
+    "api": "workspace:*",
     "better-auth": "catalog:",
     "common": "workspace:*",
     "dotenv": "catalog:",

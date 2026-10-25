@@ -1,38 +1,15 @@
 "use client";
 
-import { Breadcrumbs, Button, Label, ListBox, Toast } from "@heroui/react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bookmark,
-  Files,
-  Library,
-  MessageSquareText,
-  NotebookText,
-  PanelLeft,
-  type LucideIcon,
-} from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { UserInfo } from "@/app/(dashboard)/components/UserInfo";
 import { COMPACT_MEDIA } from "@/common/media";
+import { ROUTES } from "@/common/routes";
+import { useAppHistory } from "@/hooks/useAppHistory";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePathSegments } from "@/hooks/usePathSegments";
-import { UserInfo } from "@/app/(dashboard)/components/UserInfo";
-import { useAppHistory } from "@/hooks/useAppHistory";
-
-type NavItem = {
-  href: string;
-  label: string;
-  icon: LucideIcon;
-};
-
-const ROUTES: readonly NavItem[] = [
-  { href: "/library", label: "Library", icon: Library },
-  { href: "/resource", label: "Resource", icon: Files },
-  { href: "/bookmark", label: "Bookmark", icon: Bookmark },
-  { href: "/annotation", label: "Annotation", icon: MessageSquareText },
-  { href: "/summary", label: "Summary", icon: NotebookText },
-];
+import { Breadcrumbs, Button, Label, ListBox, Toast } from "@heroui/react";
+import { ArrowLeft, ArrowRight, PanelLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function DashboardLayout({ children }: LayoutProps<"/">) {
   const router = useRouter();

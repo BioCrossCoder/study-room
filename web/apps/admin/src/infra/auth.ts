@@ -7,7 +7,7 @@ import { db } from "./db";
 
 const allowedEmails = (process.env.ALLOWED_EMAILS ?? "")
   .split(",")
-  .map((item) => item.trim())
+  .map((item) => item.trim().toLowerCase())
   .filter(Boolean);
 
 function isEmailAllowed(email: string) {

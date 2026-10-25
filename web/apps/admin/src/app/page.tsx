@@ -1,5 +1,7 @@
-import { Card } from "@heroui/react";
+import { LoginCard } from "@/components/LoginCard";
+import { requireAnonymous } from "@/infra/session";
 
-export default function Home() {
-  return <Card>hello</Card>;
+export default async function Home() {
+  await requireAnonymous();
+  return <LoginCard />;
 }

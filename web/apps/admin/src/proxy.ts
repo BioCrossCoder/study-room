@@ -4,9 +4,6 @@ import { NextResponse, type NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const session = getSessionCookie(request);
-  if (pathname === "/login" && session) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
   if (pathname !== "/login" && !session) {
     return NextResponse.redirect(new URL("/login", request.url));
   }

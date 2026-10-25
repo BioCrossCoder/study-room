@@ -1,6 +1,7 @@
 "use server";
 
 import { readListQuery, type ListQuery } from "@/common/filter";
+import { requireSession } from "@/infra/auth";
 import { Annotation } from "@/models/api";
 import { AnnotationService } from "@/services/annotation";
 import type { ActionResult, ServiceValue } from "./utils";
@@ -9,6 +10,7 @@ import { prettifyError } from "zod";
 export async function removeAnnotation(
   id: string,
 ): Promise<ActionResult<null>> {
+  await requireSession();
   const { success, data, error } = Annotation.delete.safeParse([id]);
   if (!success) {
     return {
@@ -34,6 +36,7 @@ export async function listAnnotation(
 ): Promise<
   ActionResult<ServiceValue<ReturnType<typeof AnnotationService.list>>>
 > {
+  await requireSession();
   const { success, data, error } = Annotation.list.safeParse(
     readListQuery(params),
   );
@@ -61,6 +64,7 @@ export async function getAnnotation(
 ): Promise<
   ActionResult<ServiceValue<ReturnType<typeof AnnotationService.get>>>
 > {
+  await requireSession();
   const { success, data, error } = Annotation.get.safeParse({ id });
   if (!success) {
     return {

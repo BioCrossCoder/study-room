@@ -1,12 +1,14 @@
 "use server";
 
 import { readListQuery, type ListQuery } from "@/common/filter";
+import { requireSession } from "@/infra/auth";
 import { Summary } from "@/models/api";
 import { SummaryService } from "@/services/summary";
 import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";
 
 export async function removeSummary(id: string): Promise<ActionResult<null>> {
+  await requireSession();
   const { success, data, error } = Summary.delete.safeParse([id]);
   if (!success) {
     return {
@@ -30,6 +32,7 @@ export async function removeSummary(id: string): Promise<ActionResult<null>> {
 export async function listSummary(
   params: ListQuery,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof SummaryService.list>>>> {
+  await requireSession();
   const { success, data, error } = Summary.list.safeParse(
     readListQuery(params),
   );
@@ -55,6 +58,7 @@ export async function listSummary(
 export async function getSummary(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof SummaryService.get>>>> {
+  await requireSession();
   const { success, data, error } = Summary.get.safeParse({ id });
   if (!success) {
     return {

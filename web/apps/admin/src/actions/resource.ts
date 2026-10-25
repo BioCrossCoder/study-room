@@ -1,6 +1,7 @@
 "use server";
 
 import { readListQuery, type ListQuery } from "@/common/filter";
+import { requireSession } from "@/infra/auth";
 import { Resource, url as urlSchema } from "@/models/api";
 import type { WebMetadata } from "@/models/infra";
 import { MetadataService } from "@/services/metadata";
@@ -12,6 +13,7 @@ export async function createResource(
   _prevState: unknown,
   form: FormData,
 ): Promise<ActionResult<string[]>> {
+  await requireSession();
   const param = {
     ...Object.fromEntries(form.entries()),
     libraryId: form.get("libraryId") || null,
@@ -40,6 +42,7 @@ export async function createResource(
 export async function getResourceMetadata(
   url: string,
 ): Promise<ActionResult<WebMetadata>> {
+  await requireSession();
   const { success, data, error } = urlSchema.safeParse(url);
   if (!success) {
     return {
@@ -64,6 +67,7 @@ export async function updateResource(
   _prevState: unknown,
   form: FormData,
 ): Promise<ActionResult<null>> {
+  await requireSession();
   const param = {
     ...Object.fromEntries(form.entries()),
     libraryId: form.get("libraryId") || null,
@@ -90,6 +94,7 @@ export async function updateResource(
 }
 
 export async function removeResource(id: string): Promise<ActionResult<null>> {
+  await requireSession();
   const { success, data, error } = Resource.delete.safeParse([id]);
   if (!success) {
     return {
@@ -115,6 +120,7 @@ export async function listResource(
 ): Promise<
   ActionResult<ServiceValue<ReturnType<typeof ResourceService.list>>>
 > {
+  await requireSession();
   const { success, data, error } = Resource.list.safeParse(
     readListQuery(params),
   );
@@ -140,6 +146,7 @@ export async function listResource(
 export async function getResource(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof ResourceService.get>>>> {
+  await requireSession();
   const { success, data, error } = Resource.get.safeParse({ id });
   if (!success) {
     return {

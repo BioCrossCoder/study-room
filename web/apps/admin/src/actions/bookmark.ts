@@ -1,12 +1,14 @@
 "use server";
 
 import { readListQuery, type ListQuery } from "@/common/filter";
+import { requireSession } from "@/infra/auth";
 import { Bookmark } from "@/models/api";
 import { BookmarkService } from "@/services/bookmark";
 import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";
 
 export async function removeBookmark(id: string): Promise<ActionResult<null>> {
+  await requireSession();
   const { success, data, error } = Bookmark.delete.safeParse([id]);
   if (!success) {
     return {
@@ -32,6 +34,7 @@ export async function listBookmark(
 ): Promise<
   ActionResult<ServiceValue<ReturnType<typeof BookmarkService.list>>>
 > {
+  await requireSession();
   const { success, data, error } = Bookmark.list.safeParse(
     readListQuery(params),
   );
@@ -57,6 +60,7 @@ export async function listBookmark(
 export async function getBookmark(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof BookmarkService.get>>>> {
+  await requireSession();
   const { success, data, error } = Bookmark.get.safeParse({ id });
   if (!success) {
     return {

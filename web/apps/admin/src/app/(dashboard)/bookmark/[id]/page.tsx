@@ -1,5 +1,6 @@
 import { getBookmark } from "@/actions/bookmark";
 import { ResourcesCard } from "@/app/(dashboard)/components/ResourcesCard";
+import { requireSession } from "@/infra/auth";
 import { notFound } from "next/navigation";
 import { use } from "react";
 import { BookmarkDetailsCard } from "./components/BookmarkDetailsCard";
@@ -7,6 +8,7 @@ import { BookmarkDetailsCard } from "./components/BookmarkDetailsCard";
 export default function BookmarkDetailPage({
   params,
 }: PageProps<"/bookmark/[id]">) {
+  use(requireSession());
   const { id } = use(params);
 
   const result = use(getBookmark(id));

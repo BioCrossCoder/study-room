@@ -2,6 +2,7 @@ import { listLibrary } from "@/actions/library";
 import type { ListQuery } from "@/common/filter";
 import { applyListDefaults } from "@/common/list";
 import { autoRedirectOnDemand } from "@/common/utils";
+import { requireSession } from "@/infra/auth";
 import { Library } from "@/models/api";
 import type { TimestampFields } from "@/models/types";
 import { notFound } from "next/navigation";
@@ -26,6 +27,7 @@ export default function LibraryPage({
 }: PageProps<"/library"> & {
   searchParams: Promise<ListQuery>;
 }) {
+  use(requireSession());
   const params = use(searchParams);
   autoRedirectOnDemand("/library", params, applyListDefaults);
 

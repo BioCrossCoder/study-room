@@ -2,6 +2,7 @@ import { listAnnotation } from "@/actions/annotation";
 import type { ListQuery } from "@/common/filter";
 import { applyListDefaults } from "@/common/list";
 import { autoRedirectOnDemand } from "@/common/utils";
+import { requireSession } from "@/infra/auth";
 import { Annotation } from "@/models/api";
 import type { TimestampFields } from "@/models/types";
 import { notFound } from "next/navigation";
@@ -22,6 +23,7 @@ export default function AnnotationPage({
 }: PageProps<"/annotation"> & {
   searchParams: Promise<ListQuery>;
 }) {
+  use(requireSession());
   const params = use(searchParams);
   autoRedirectOnDemand("/annotation", params, applyListDefaults);
 

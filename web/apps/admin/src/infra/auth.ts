@@ -1,7 +1,12 @@
+import "server-only";
+
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { bearer, oneTimeToken } from "better-auth/plugins";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 import { account, session, user, verification } from "@/models/auth";
 import { db } from "./db";
 
@@ -43,3 +48,22 @@ export const auth = betterAuth({
   },
   plugins: [bearer(), oneTimeToken(), nextCookies()],
 });
+
+const getSession = cache(async () =>
+  auth.api.getSession({ headers: await headers() }),
+);
+
+export async function requireSession() {
+  const session = await getSession();
+  if (!session) {
+    redirect("/login");
+  }
+  return session;
+}
+
+export async function requireGuest() {
+  const session = await getSession();
+  if (session) {
+    redirect("/");
+  }
+}

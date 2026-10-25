@@ -1,7 +1,10 @@
 import { ROUTES } from "@/common/routes";
+import { requireSession } from "@/infra/auth";
+import { use } from "react";
 import { RouteCard } from "./components/RouteCard";
 
 export default function Home() {
+  use(requireSession());
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
       <div className="flex w-full max-w-8xl flex-col gap-6">

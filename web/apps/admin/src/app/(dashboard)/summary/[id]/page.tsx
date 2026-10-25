@@ -1,4 +1,5 @@
 import { getSummary } from "@/actions/summary";
+import { requireSession } from "@/infra/auth";
 import { notFound } from "next/navigation";
 import { use } from "react";
 import { SummaryDetailsCard } from "./components/SummaryDetailsCard";
@@ -6,6 +7,7 @@ import { SummaryDetailsCard } from "./components/SummaryDetailsCard";
 export default function SummaryDetailPage({
   params,
 }: PageProps<"/summary/[id]">) {
+  use(requireSession());
   const { id } = use(params);
 
   const result = use(getSummary(id));

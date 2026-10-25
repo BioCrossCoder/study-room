@@ -2,6 +2,7 @@ import { listSummary } from "@/actions/summary";
 import type { ListQuery } from "@/common/filter";
 import { applyListDefaults } from "@/common/list";
 import { autoRedirectOnDemand } from "@/common/utils";
+import { requireSession } from "@/infra/auth";
 import { Summary } from "@/models/api";
 import type { TimestampFields } from "@/models/types";
 import { notFound } from "next/navigation";
@@ -25,6 +26,7 @@ export default function SummaryPage({
 }: PageProps<"/summary"> & {
   searchParams: Promise<ListQuery>;
 }) {
+  use(requireSession());
   const params = use(searchParams);
   autoRedirectOnDemand("/summary", params, applyListDefaults);
 

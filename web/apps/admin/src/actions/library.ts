@@ -1,6 +1,7 @@
 "use server";
 
 import { readListQuery, type ListQuery } from "@/common/filter";
+import { requireSession } from "@/infra/auth";
 import { idList, Library, url as urlSchema } from "@/models/api";
 import type { WebMetadata } from "@/models/infra";
 import { LibraryService } from "@/services/library";
@@ -12,6 +13,7 @@ export async function createLibrary(
   _prevState: unknown,
   form: FormData,
 ): Promise<ActionResult<string[]>> {
+  await requireSession();
   const param = Object.fromEntries(form.entries());
   const { success, data, error } = Library.create.safeParse([param]);
   if (!success) {
@@ -36,6 +38,7 @@ export async function createLibrary(
 export async function getLibraryMetadata(
   url: string,
 ): Promise<ActionResult<WebMetadata>> {
+  await requireSession();
   const { success, data, error } = urlSchema.safeParse(url);
   if (!success) {
     return {
@@ -60,6 +63,7 @@ export async function updateLibrary(
   _prevState: unknown,
   form: FormData,
 ): Promise<ActionResult<null>> {
+  await requireSession();
   const param = Object.fromEntries(form.entries());
   const { success, data, error } = Library.update.safeParse(param);
   if (!success) {
@@ -82,6 +86,7 @@ export async function updateLibrary(
 }
 
 export async function removeLibrary(id: string): Promise<ActionResult<null>> {
+  await requireSession();
   const { success, data, error } = Library.delete.safeParse([id]);
   if (!success) {
     return {
@@ -109,6 +114,7 @@ export async function listLibraryOptions(
 ): Promise<
   ActionResult<{ list: { id: string; name: string }[]; count: number }>
 > {
+  await requireSession();
   const { success, data, error } = Library.list.safeParse({
     filter: [{ name: keyword || undefined }],
     sort: [
@@ -143,6 +149,7 @@ export async function listLibraryOptions(
 export async function getLibraryNames(
   ids: string[],
 ): Promise<ActionResult<{ id: string; name: string }[]>> {
+  await requireSession();
   const { success, data, error } = idList.safeParse(ids);
   if (!success) {
     return {
@@ -166,6 +173,7 @@ export async function getLibraryNames(
 export async function listLibrary(
   params: ListQuery,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof LibraryService.list>>>> {
+  await requireSession();
   const { success, data, error } = Library.list.safeParse(
     readListQuery(params),
   );
@@ -191,6 +199,7 @@ export async function listLibrary(
 export async function getLibrary(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof LibraryService.get>>>> {
+  await requireSession();
   const { success, data, error } = Library.get.safeParse({ id });
   if (!success) {
     return {

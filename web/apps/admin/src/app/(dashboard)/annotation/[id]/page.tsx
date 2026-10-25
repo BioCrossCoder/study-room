@@ -1,4 +1,5 @@
 import { getAnnotation } from "@/actions/annotation";
+import { requireSession } from "@/infra/auth";
 import { notFound } from "next/navigation";
 import { use } from "react";
 import { AnnotationDetailsCard } from "./components/AnnotationDetailsCard";
@@ -6,6 +7,7 @@ import { AnnotationDetailsCard } from "./components/AnnotationDetailsCard";
 export default function AnnotationDetailPage({
   params,
 }: PageProps<"/annotation/[id]">) {
+  use(requireSession());
   const { id } = use(params);
 
   const result = use(getAnnotation(id));

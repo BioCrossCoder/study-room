@@ -28,7 +28,7 @@ export function LibraryTable({
 
   return (
     <Table
-      className={`bg-background-tertiary dark:bg-surface-secondary min-h-0 ${items.length === 0 ? "flex-1" : undefined} ${isPending ? "opacity-60" : undefined}`}
+      className={`bg-background-tertiary dark:bg-surface-secondary min-h-54 ${items.length === 0 ? "flex-1" : undefined} ${isPending ? "opacity-60" : undefined}`}
     >
       <Table.ScrollContainer>
         <Table.Content aria-label="Libraries" className="table-fixed min-w-150">
@@ -51,7 +51,9 @@ export function LibraryTable({
           </Table.Header>
           <Table.Body
             className="font-mono"
-            renderEmptyState={() => <TableEmptyState overlay />}
+            renderEmptyState={() => (
+              <TableEmptyState overlay headerClassName="h-14" />
+            )}
           >
             {items.map((item) => (
               <Table.Row key={item.id}>

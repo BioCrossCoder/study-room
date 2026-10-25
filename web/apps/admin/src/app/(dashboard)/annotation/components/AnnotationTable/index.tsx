@@ -57,16 +57,13 @@ export function AnnotationTable({
 
   const applyTypeFilter = (types: readonly string[]) => {
     applyFilter(
-      buildConditions(
-        { ...timeFilter, url: urlFilter || undefined },
-        types,
-      ),
+      buildConditions({ ...timeFilter, url: urlFilter || undefined }, types),
     );
   };
 
   return (
     <Table
-      className={`bg-background-tertiary dark:bg-surface-secondary min-h-0 ${items.length === 0 ? "flex-1" : undefined} ${isPending ? "opacity-60" : undefined}`}
+      className={`bg-background-tertiary dark:bg-surface-secondary min-h-54 ${items.length === 0 ? "flex-1" : undefined} ${isPending ? "opacity-60" : undefined}`}
     >
       <Table.ScrollContainer>
         <Table.Content
@@ -98,7 +95,9 @@ export function AnnotationTable({
           </Table.Header>
           <Table.Body
             className="font-mono"
-            renderEmptyState={() => <TableEmptyState overlay />}
+            renderEmptyState={() => (
+              <TableEmptyState overlay headerClassName="h-14" />
+            )}
           >
             {items.map((item) => (
               <Table.Row key={item.id}>

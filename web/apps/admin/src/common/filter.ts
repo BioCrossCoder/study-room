@@ -9,12 +9,14 @@ export function safeParseJsonArray(
   return Array.isArray(parsed) ? (parsed as Record<string, unknown>[]) : [];
 }
 
-export function readListQuery(params: {
+export type ListQuery = {
   filter?: string;
   sort?: string;
   page?: string;
   size?: string;
-}) {
+};
+
+export function readListQuery(params: ListQuery) {
   return {
     filter: safeParseJsonArray(params.filter),
     sort: safeParseJsonArray(params.sort),

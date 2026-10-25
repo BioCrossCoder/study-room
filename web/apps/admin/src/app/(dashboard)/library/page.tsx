@@ -1,15 +1,15 @@
-import { LibraryService } from "@/services/library";
-import { use } from "react";
-import { Library } from "@/models/api";
-import type { TimestampFields } from "@/models/types";
-import { readListQuery } from "@/common/filter";
+import { listLibrary } from "@/actions/library";
+import type { ListQuery } from "@/common/filter";
 import { applyListDefaults } from "@/common/list";
 import { autoRedirectOnDemand } from "@/common/utils";
+import { Library } from "@/models/api";
+import type { TimestampFields } from "@/models/types";
 import { notFound } from "next/navigation";
-import { prettifyError, type z } from "zod";
-import { CreateButton } from "../components/CreateButton";
+import { use } from "react";
+import { type z } from "zod";
 import { TableDateFilter } from "../../../components/TableDateFilter";
 import { TableSearch } from "../../../components/TableSearch";
+import { CreateButton } from "../components/CreateButton";
 import { LibraryTable } from "./components/LibraryTable";
 
 const FIELDS = [{ id: "name", label: "Name" }] as const;
@@ -24,31 +24,18 @@ const DATE_FIELDS = [
 export default function LibraryPage({
   searchParams,
 }: PageProps<"/library"> & {
-  searchParams: Promise<{
-    filter?: string;
-    sort?: string;
-    page?: string;
-    size?: string;
-  }>;
+  searchParams: Promise<ListQuery>;
 }) {
   const params = use(searchParams);
   autoRedirectOnDemand("/library", params, applyListDefaults);
 
-  const { success, data, error } = Library.list.safeParse(
-    readListQuery(params),
-  );
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
-
-  const result = use(LibraryService.list(data));
-  if (result.isErr()) {
+  const result = use(listLibrary(params));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
 
-  const { list, count } = result.value;
+  const { list, count } = result.data;
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="min-h-0 h-full flex flex-col gap-3">

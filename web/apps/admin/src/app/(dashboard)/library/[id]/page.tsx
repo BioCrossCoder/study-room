@@ -1,27 +1,21 @@
-import { LibraryService } from "@/services/library";
-import { Library } from "@/models/api";
-import { notFound } from "next/navigation";
-import { prettifyError } from "zod";
-import { LibraryCard } from "./components/LibraryCard";
+import { getLibrary } from "@/actions/library";
 import { ResourcesCard } from "@/app/(dashboard)/components/ResourcesCard";
+import { notFound } from "next/navigation";
 import { use } from "react";
+import { LibraryCard } from "./components/LibraryCard";
 
 export default function LibraryDetailPage({
   params,
 }: PageProps<"/library/[id]">) {
   const { id } = use(params);
-  const { success, data, error } = Library.get.safeParse({ id });
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
 
-  const result = use(LibraryService.get(data));
-  if (result.isErr()) {
+  const result = use(getLibrary(id));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
-  const item = result.value;
+
+  const item = result.data;
   if (!item) {
     notFound();
   }

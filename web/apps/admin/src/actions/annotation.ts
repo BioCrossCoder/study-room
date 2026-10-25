@@ -1,8 +1,9 @@
 "use server";
 
+import { readListQuery, type ListQuery } from "@/common/filter";
 import { Annotation } from "@/models/api";
 import { AnnotationService } from "@/services/annotation";
-import type { ActionResult } from "./utils";
+import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";
 
 export async function removeAnnotation(
@@ -26,4 +27,56 @@ export async function removeAnnotation(
         ok,
         error: result.error,
       };
+}
+
+export async function listAnnotation(
+  params: ListQuery,
+): Promise<
+  ActionResult<ServiceValue<ReturnType<typeof AnnotationService.list>>>
+> {
+  const { success, data, error } = Annotation.list.safeParse(
+    readListQuery(params),
+  );
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await AnnotationService.list(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
+}
+
+export async function getAnnotation(
+  id: string,
+): Promise<
+  ActionResult<ServiceValue<ReturnType<typeof AnnotationService.get>>>
+> {
+  const { success, data, error } = Annotation.get.safeParse({ id });
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await AnnotationService.get(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
 }

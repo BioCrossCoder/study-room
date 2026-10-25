@@ -1,27 +1,21 @@
-import { BookmarkService } from "@/services/bookmark";
-import { Bookmark } from "@/models/api";
-import { notFound } from "next/navigation";
-import { prettifyError } from "zod";
-import { BookmarkDetailsCard } from "./components/BookmarkDetailsCard";
+import { getBookmark } from "@/actions/bookmark";
 import { ResourcesCard } from "@/app/(dashboard)/components/ResourcesCard";
+import { notFound } from "next/navigation";
 import { use } from "react";
+import { BookmarkDetailsCard } from "./components/BookmarkDetailsCard";
 
 export default function BookmarkDetailPage({
   params,
 }: PageProps<"/bookmark/[id]">) {
   const { id } = use(params);
-  const { success, data, error } = Bookmark.get.safeParse({ id });
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
 
-  const result = use(BookmarkService.get(data));
-  if (result.isErr()) {
+  const result = use(getBookmark(id));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
-  const item = result.value;
+
+  const item = result.data;
   if (!item) {
     notFound();
   }

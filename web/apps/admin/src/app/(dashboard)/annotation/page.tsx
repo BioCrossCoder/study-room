@@ -1,12 +1,12 @@
-import { AnnotationService } from "@/services/annotation";
-import { use } from "react";
-import { Annotation } from "@/models/api";
-import type { TimestampFields } from "@/models/types";
-import { readListQuery } from "@/common/filter";
+import { listAnnotation } from "@/actions/annotation";
+import type { ListQuery } from "@/common/filter";
 import { applyListDefaults } from "@/common/list";
 import { autoRedirectOnDemand } from "@/common/utils";
+import { Annotation } from "@/models/api";
+import type { TimestampFields } from "@/models/types";
 import { notFound } from "next/navigation";
-import { prettifyError, type z } from "zod";
+import { use } from "react";
+import { type z } from "zod";
 import { TableDateFilter } from "../../../components/TableDateFilter";
 import { AnnotationTable } from "./components/AnnotationTable";
 
@@ -20,31 +20,18 @@ const DATE_FIELDS = [
 export default function AnnotationPage({
   searchParams,
 }: PageProps<"/annotation"> & {
-  searchParams: Promise<{
-    filter?: string;
-    sort?: string;
-    page?: string;
-    size?: string;
-  }>;
+  searchParams: Promise<ListQuery>;
 }) {
   const params = use(searchParams);
   autoRedirectOnDemand("/annotation", params, applyListDefaults);
 
-  const { success, data, error } = Annotation.list.safeParse(
-    readListQuery(params),
-  );
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
-
-  const result = use(AnnotationService.list(data));
-  if (result.isErr()) {
+  const result = use(listAnnotation(params));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
 
-  const { list, count } = result.value;
+  const { list, count } = result.data;
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="min-h-0 h-full flex flex-col gap-3">

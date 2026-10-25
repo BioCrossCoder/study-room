@@ -1,26 +1,20 @@
-import { SummaryService } from "@/services/summary";
-import { Summary } from "@/models/api";
+import { getSummary } from "@/actions/summary";
 import { notFound } from "next/navigation";
-import { prettifyError } from "zod";
-import { SummaryDetailsCard } from "./components/SummaryDetailsCard";
 import { use } from "react";
+import { SummaryDetailsCard } from "./components/SummaryDetailsCard";
 
 export default function SummaryDetailPage({
   params,
 }: PageProps<"/summary/[id]">) {
   const { id } = use(params);
-  const { success, data, error } = Summary.get.safeParse({ id });
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
 
-  const result = use(SummaryService.get(data));
-  if (result.isErr()) {
+  const result = use(getSummary(id));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
-  const item = result.value;
+
+  const item = result.data;
   if (!item) {
     notFound();
   }

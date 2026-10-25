@@ -1,26 +1,20 @@
-import { AnnotationService } from "@/services/annotation";
-import { Annotation } from "@/models/api";
+import { getAnnotation } from "@/actions/annotation";
 import { notFound } from "next/navigation";
-import { prettifyError } from "zod";
-import { AnnotationDetailsCard } from "./components/AnnotationDetailsCard";
 import { use } from "react";
+import { AnnotationDetailsCard } from "./components/AnnotationDetailsCard";
 
 export default function AnnotationDetailPage({
   params,
 }: PageProps<"/annotation/[id]">) {
   const { id } = use(params);
-  const { success, data, error } = Annotation.get.safeParse({ id });
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
 
-  const result = use(AnnotationService.get(data));
-  if (result.isErr()) {
+  const result = use(getAnnotation(id));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
-  const item = result.value;
+
+  const item = result.data;
   if (!item) {
     notFound();
   }

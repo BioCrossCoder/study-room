@@ -1,10 +1,11 @@
 "use server";
 
+import { readListQuery, type ListQuery } from "@/common/filter";
 import { Resource, url as urlSchema } from "@/models/api";
 import type { WebMetadata } from "@/models/infra";
 import { MetadataService } from "@/services/metadata";
 import { ResourceService } from "@/services/resource";
-import type { ActionResult } from "./utils";
+import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";
 
 export async function createResource(
@@ -107,4 +108,54 @@ export async function removeResource(id: string): Promise<ActionResult<null>> {
         ok,
         error: result.error,
       };
+}
+
+export async function listResource(
+  params: ListQuery,
+): Promise<
+  ActionResult<ServiceValue<ReturnType<typeof ResourceService.list>>>
+> {
+  const { success, data, error } = Resource.list.safeParse(
+    readListQuery(params),
+  );
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await ResourceService.list(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
+}
+
+export async function getResource(
+  id: string,
+): Promise<ActionResult<ServiceValue<ReturnType<typeof ResourceService.get>>>> {
+  const { success, data, error } = Resource.get.safeParse({ id });
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await ResourceService.get(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
 }

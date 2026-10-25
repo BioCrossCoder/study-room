@@ -1,10 +1,11 @@
 "use server";
 
+import { readListQuery, type ListQuery } from "@/common/filter";
 import { idList, Library, url as urlSchema } from "@/models/api";
 import type { WebMetadata } from "@/models/infra";
 import { LibraryService } from "@/services/library";
 import { MetadataService } from "@/services/metadata";
-import type { ActionResult } from "./utils";
+import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";
 
 export async function createLibrary(
@@ -150,6 +151,54 @@ export async function getLibraryNames(
     };
   }
   const result = await LibraryService.getByIds(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
+}
+
+export async function listLibrary(
+  params: ListQuery,
+): Promise<ActionResult<ServiceValue<ReturnType<typeof LibraryService.list>>>> {
+  const { success, data, error } = Library.list.safeParse(
+    readListQuery(params),
+  );
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await LibraryService.list(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
+}
+
+export async function getLibrary(
+  id: string,
+): Promise<ActionResult<ServiceValue<ReturnType<typeof LibraryService.get>>>> {
+  const { success, data, error } = Library.get.safeParse({ id });
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await LibraryService.get(data);
   if (result.isErr()) {
     return {
       ok: false,

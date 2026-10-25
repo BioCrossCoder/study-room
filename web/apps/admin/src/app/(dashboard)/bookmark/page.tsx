@@ -1,12 +1,12 @@
-import { BookmarkService } from "@/services/bookmark";
-import { use } from "react";
-import { Bookmark } from "@/models/api";
-import type { TimestampFields } from "@/models/types";
-import { readListQuery } from "@/common/filter";
+import { listBookmark } from "@/actions/bookmark";
+import type { ListQuery } from "@/common/filter";
 import { applyListDefaults } from "@/common/list";
 import { autoRedirectOnDemand } from "@/common/utils";
+import { Bookmark } from "@/models/api";
+import type { TimestampFields } from "@/models/types";
 import { notFound } from "next/navigation";
-import { prettifyError, type z } from "zod";
+import { use } from "react";
+import { type z } from "zod";
 import { TableDateFilter } from "../../../components/TableDateFilter";
 import { TableSearch } from "../../../components/TableSearch";
 import { BookmarkTable } from "./components/BookmarkTable";
@@ -23,31 +23,18 @@ const DATE_FIELDS = [
 export default function BookmarkPage({
   searchParams,
 }: PageProps<"/bookmark"> & {
-  searchParams: Promise<{
-    filter?: string;
-    sort?: string;
-    page?: string;
-    size?: string;
-  }>;
+  searchParams: Promise<ListQuery>;
 }) {
   const params = use(searchParams);
   autoRedirectOnDemand("/bookmark", params, applyListDefaults);
 
-  const { success, data, error } = Bookmark.list.safeParse(
-    readListQuery(params),
-  );
-  if (!success) {
-    console.log(prettifyError(error));
-    notFound();
-  }
-
-  const result = use(BookmarkService.list(data));
-  if (result.isErr()) {
+  const result = use(listBookmark(params));
+  if (!result.ok) {
     console.log(result.error);
     notFound();
   }
 
-  const { list, count } = result.value;
+  const { list, count } = result.data;
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="min-h-0 h-full flex flex-col gap-3">

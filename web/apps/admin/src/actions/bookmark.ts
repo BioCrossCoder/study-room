@@ -1,8 +1,9 @@
 "use server";
 
+import { readListQuery, type ListQuery } from "@/common/filter";
 import { Bookmark } from "@/models/api";
 import { BookmarkService } from "@/services/bookmark";
-import type { ActionResult } from "./utils";
+import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";
 
 export async function removeBookmark(id: string): Promise<ActionResult<null>> {
@@ -24,4 +25,54 @@ export async function removeBookmark(id: string): Promise<ActionResult<null>> {
         ok,
         error: result.error,
       };
+}
+
+export async function listBookmark(
+  params: ListQuery,
+): Promise<
+  ActionResult<ServiceValue<ReturnType<typeof BookmarkService.list>>>
+> {
+  const { success, data, error } = Bookmark.list.safeParse(
+    readListQuery(params),
+  );
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await BookmarkService.list(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
+}
+
+export async function getBookmark(
+  id: string,
+): Promise<ActionResult<ServiceValue<ReturnType<typeof BookmarkService.get>>>> {
+  const { success, data, error } = Bookmark.get.safeParse({ id });
+  if (!success) {
+    return {
+      ok: false,
+      error: new Error(prettifyError(error)),
+    };
+  }
+  const result = await BookmarkService.get(data);
+  if (result.isErr()) {
+    return {
+      ok: false,
+      error: result.error,
+    };
+  }
+  return {
+    ok: true,
+    data: result.value,
+  };
 }

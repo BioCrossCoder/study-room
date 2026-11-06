@@ -3,7 +3,7 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { bearer, oneTimeToken } from "better-auth/plugins";
+import { bearer, oneTimeToken, openAPI } from "better-auth/plugins";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
@@ -46,7 +46,7 @@ export const auth = betterAuth({
             errorDescription: "This email is not allowed to access",
           },
   },
-  plugins: [bearer(), oneTimeToken(), nextCookies()],
+  plugins: [bearer(), oneTimeToken(), nextCookies(), openAPI()],
 });
 
 const getSession = cache(async () =>

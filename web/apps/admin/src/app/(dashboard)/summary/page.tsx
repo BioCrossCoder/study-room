@@ -14,7 +14,7 @@ import { SummaryTable } from "./components/SummaryTable";
 
 const FIELDS = [{ id: "url", label: "URL" }] as const;
 
-type SummaryFilter = z.infer<typeof Summary.list>["filter"][number];
+type SummaryFilter = z.infer<typeof Summary.list.input>["filter"][number];
 
 const DATE_FIELDS = [
   { id: "createAt", label: "Created" },

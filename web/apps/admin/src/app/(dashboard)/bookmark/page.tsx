@@ -14,7 +14,7 @@ import { BookmarkTable } from "./components/BookmarkTable";
 
 const FIELDS = [{ id: "url", label: "URL" }] as const;
 
-type BookmarkFilter = z.infer<typeof Bookmark.list>["filter"][number];
+type BookmarkFilter = z.infer<typeof Bookmark.list.input>["filter"][number];
 
 const DATE_FIELDS = [
   { id: "createAt", label: "Created" },

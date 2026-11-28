@@ -15,7 +15,7 @@ import { LibraryTable } from "./components/LibraryTable";
 
 const FIELDS = [{ id: "name", label: "Name" }] as const;
 
-type LibraryFilter = z.infer<typeof Library.list>["filter"][number];
+type LibraryFilter = z.infer<typeof Library.list.input>["filter"][number];
 
 const DATE_FIELDS = [
   { id: "createAt", label: "Created" },

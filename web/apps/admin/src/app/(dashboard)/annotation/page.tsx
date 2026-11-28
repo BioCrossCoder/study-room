@@ -11,7 +11,7 @@ import { type z } from "zod";
 import { TableDateFilter } from "../../../components/TableDateFilter";
 import { AnnotationTable } from "./components/AnnotationTable";
 
-type AnnotationFilter = z.infer<typeof Annotation.list>["filter"][number];
+type AnnotationFilter = z.infer<typeof Annotation.list.input>["filter"][number];
 
 const DATE_FIELDS = [
   { id: "createAt", label: "Created" },

@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
       { status: StatusCodes.BAD_REQUEST },
     );
   }
-  const { success, data, error } = Bookmark.list.safeParse(query.value);
+  const { success, data, error } = Bookmark.list.input.safeParse(query.value);
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },
@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
 }
 
 const createRequest = z.object({
-  items: Bookmark.create,
+  items: Bookmark.create.input,
 });
 
 export async function POST(req: Request) {
@@ -106,7 +106,7 @@ export async function DELETE(req: NextRequest) {
         .filter(Boolean),
     ),
   ];
-  const { success, data, error } = Bookmark.delete.safeParse(ids);
+  const { success, data, error } = Bookmark.delete.input.safeParse(ids);
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },

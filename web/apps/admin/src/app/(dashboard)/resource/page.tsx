@@ -16,7 +16,7 @@ import { ResourceTable } from "./components/ResourceTable";
 
 const FIELDS = [{ id: "name", label: "Name" }] as const;
 
-type ResourceFilter = z.infer<typeof Resource.list>["filter"][number];
+type ResourceFilter = z.infer<typeof Resource.list.input>["filter"][number];
 
 const DATE_FIELDS = [
   { id: "createAt", label: "Created" },

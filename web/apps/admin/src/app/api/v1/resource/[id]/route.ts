@@ -18,7 +18,7 @@ export async function GET(
   }
 
   const { id } = await ctx.params;
-  const { success, data, error } = Resource.get.safeParse({ id });
+  const { success, data, error } = Resource.get.input.safeParse({ id });
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },
@@ -53,7 +53,7 @@ export async function DELETE(
   }
 
   const { id } = await ctx.params;
-  const { success, data, error } = Resource.delete.safeParse([id]);
+  const { success, data, error } = Resource.delete.input.safeParse([id]);
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },
@@ -89,7 +89,7 @@ export async function PUT(
     return Response.json({ error }, { status });
   }
 
-  const { success, data, error } = Resource.update.safeParse({
+  const { success, data, error } = Resource.update.input.safeParse({
     ...body.value,
     id,
   });

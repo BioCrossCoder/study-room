@@ -19,7 +19,7 @@ export async function createResource(
     libraryId: form.get("libraryId") || null,
     bookmarkId: form.get("bookmarkId") || null,
   };
-  const { success, data, error } = Resource.create.safeParse([param]);
+  const { success, data, error } = Resource.create.input.safeParse([param]);
   if (!success) {
     return {
       ok: false,
@@ -73,7 +73,7 @@ export async function updateResource(
     libraryId: form.get("libraryId") || null,
     bookmarkId: form.get("bookmarkId") || null,
   };
-  const { success, data, error } = Resource.update.safeParse(param);
+  const { success, data, error } = Resource.update.input.safeParse(param);
   if (!success) {
     return {
       ok: false,
@@ -95,7 +95,7 @@ export async function updateResource(
 
 export async function removeResource(id: string): Promise<ActionResult<null>> {
   await requireSession();
-  const { success, data, error } = Resource.delete.safeParse([id]);
+  const { success, data, error } = Resource.delete.input.safeParse([id]);
   if (!success) {
     return {
       ok: false,
@@ -121,7 +121,7 @@ export async function listResource(
   ActionResult<ServiceValue<ReturnType<typeof ResourceService.list>>>
 > {
   await requireSession();
-  const { success, data, error } = Resource.list.safeParse(
+  const { success, data, error } = Resource.list.input.safeParse(
     readListQuery(params),
   );
   if (!success) {
@@ -147,7 +147,7 @@ export async function getResource(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof ResourceService.get>>>> {
   await requireSession();
-  const { success, data, error } = Resource.get.safeParse({ id });
+  const { success, data, error } = Resource.get.input.safeParse({ id });
   if (!success) {
     return {
       ok: false,

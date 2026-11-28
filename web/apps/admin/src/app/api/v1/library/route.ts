@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
       { status: StatusCodes.BAD_REQUEST },
     );
   }
-  const { success, data, error } = Library.list.safeParse(query.value);
+  const { success, data, error } = Library.list.input.safeParse(query.value);
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },
@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
 }
 
 const createRequest = z.object({
-  items: Library.create,
+  items: Library.create.input,
 });
 
 export async function POST(req: Request) {
@@ -106,7 +106,7 @@ export async function DELETE(req: NextRequest) {
         .filter(Boolean),
     ),
   ];
-  const { success, data, error } = Library.delete.safeParse(ids);
+  const { success, data, error } = Library.delete.input.safeParse(ids);
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },

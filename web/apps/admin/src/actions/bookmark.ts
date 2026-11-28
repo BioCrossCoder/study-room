@@ -9,7 +9,7 @@ import { prettifyError } from "zod";
 
 export async function removeBookmark(id: string): Promise<ActionResult<null>> {
   await requireSession();
-  const { success, data, error } = Bookmark.delete.safeParse([id]);
+  const { success, data, error } = Bookmark.delete.input.safeParse([id]);
   if (!success) {
     return {
       ok: false,
@@ -35,7 +35,7 @@ export async function listBookmark(
   ActionResult<ServiceValue<ReturnType<typeof BookmarkService.list>>>
 > {
   await requireSession();
-  const { success, data, error } = Bookmark.list.safeParse(
+  const { success, data, error } = Bookmark.list.input.safeParse(
     readListQuery(params),
   );
   if (!success) {
@@ -61,7 +61,7 @@ export async function getBookmark(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof BookmarkService.get>>>> {
   await requireSession();
-  const { success, data, error } = Bookmark.get.safeParse({ id });
+  const { success, data, error } = Bookmark.get.input.safeParse({ id });
   if (!success) {
     return {
       ok: false,

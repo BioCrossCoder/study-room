@@ -4,7 +4,6 @@ import { db } from "@/infra/db";
 import { summary } from "@/models/orm";
 import { Summary } from "api";
 import { wrapError } from "common";
-import { ListResult } from "./utils";
 import { eq, inArray, operators } from "drizzle-orm";
 import type { Operators, SQL } from "drizzle-orm";
 import { err, ok, Result, ResultAsync } from "neverthrow";
@@ -15,8 +14,8 @@ import { buildOrder, buildTimeFilter, pager } from "./utils";
 export const SummaryService = { create, update, remove, get, list };
 
 async function create(
-  data: z.infer<typeof Summary.create>,
-): Promise<Result<string[], Error>> {
+  data: z.infer<typeof Summary.create.input>,
+): Promise<Result<z.infer<typeof Summary.create.output>, Error>> {
   const createAt = new Date();
   const ids = new Array<string>();
   const values = data.map((item) => {
@@ -37,8 +36,8 @@ async function create(
 }
 
 async function update(
-  data: z.infer<typeof Summary.update>,
-): Promise<Result<null, Error>> {
+  data: z.infer<typeof Summary.update.input>,
+): Promise<Result<z.infer<typeof Summary.update.output>, Error>> {
   const { id, content } = data;
   const values = {
     content,
@@ -52,8 +51,8 @@ async function update(
 }
 
 async function remove(
-  ids: z.infer<typeof Summary.delete>,
-): Promise<Result<null, Error>> {
+  ids: z.infer<typeof Summary.delete.input>,
+): Promise<Result<z.infer<typeof Summary.delete.output>, Error>> {
   const result = await ResultAsync.fromPromise(
     db.delete(summary).where(inArray(summary.id, ids)),
     wrapError,
@@ -62,8 +61,8 @@ async function remove(
 }
 
 async function get(
-  where: z.infer<typeof Summary.get>,
-): Promise<Result<typeof summary.$inferSelect | null, Error>> {
+  where: z.infer<typeof Summary.get.input>,
+): Promise<Result<z.infer<typeof Summary.get.output> | null, Error>> {
   const result = await ResultAsync.fromPromise(
     db.query.summary.findFirst({ where }),
     wrapError,
@@ -72,8 +71,8 @@ async function get(
 }
 
 async function list(
-  params: z.infer<typeof Summary.list>,
-): Promise<Result<ListResult<typeof summary.$inferSelect>, Error>> {
+  params: z.infer<typeof Summary.list.input>,
+): Promise<Result<z.infer<typeof Summary.list.output>, Error>> {
   const { filter, sort, pagination } = params;
   const RAW = buildWhere(filter);
   const result = await ResultAsync.fromPromise(
@@ -91,7 +90,7 @@ async function list(
   return result.isOk() ? ok(result.value) : err(result.error);
 }
 
-function buildWhere(filter: z.infer<typeof Summary.list>["filter"]) {
+function buildWhere(filter: z.infer<typeof Summary.list.input>["filter"]) {
   return (table: typeof summary, { and, or, like }: Operators) => {
     const conditions = new Array<SQL | undefined>();
     for (const param of filter ?? []) {

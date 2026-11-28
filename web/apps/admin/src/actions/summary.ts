@@ -9,7 +9,7 @@ import { prettifyError } from "zod";
 
 export async function removeSummary(id: string): Promise<ActionResult<null>> {
   await requireSession();
-  const { success, data, error } = Summary.delete.safeParse([id]);
+  const { success, data, error } = Summary.delete.input.safeParse([id]);
   if (!success) {
     return {
       ok: false,
@@ -33,7 +33,7 @@ export async function listSummary(
   params: ListQuery,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof SummaryService.list>>>> {
   await requireSession();
-  const { success, data, error } = Summary.list.safeParse(
+  const { success, data, error } = Summary.list.input.safeParse(
     readListQuery(params),
   );
   if (!success) {
@@ -59,7 +59,7 @@ export async function getSummary(
   id: string,
 ): Promise<ActionResult<ServiceValue<ReturnType<typeof SummaryService.get>>>> {
   await requireSession();
-  const { success, data, error } = Summary.get.safeParse({ id });
+  const { success, data, error } = Summary.get.input.safeParse({ id });
   if (!success) {
     return {
       ok: false,

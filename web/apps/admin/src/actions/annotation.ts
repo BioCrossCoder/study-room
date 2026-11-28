@@ -11,7 +11,7 @@ export async function removeAnnotation(
   id: string,
 ): Promise<ActionResult<null>> {
   await requireSession();
-  const { success, data, error } = Annotation.delete.safeParse([id]);
+  const { success, data, error } = Annotation.delete.input.safeParse([id]);
   if (!success) {
     return {
       ok: false,
@@ -37,7 +37,7 @@ export async function listAnnotation(
   ActionResult<ServiceValue<ReturnType<typeof AnnotationService.list>>>
 > {
   await requireSession();
-  const { success, data, error } = Annotation.list.safeParse(
+  const { success, data, error } = Annotation.list.input.safeParse(
     readListQuery(params),
   );
   if (!success) {
@@ -65,7 +65,7 @@ export async function getAnnotation(
   ActionResult<ServiceValue<ReturnType<typeof AnnotationService.get>>>
 > {
   await requireSession();
-  const { success, data, error } = Annotation.get.safeParse({ id });
+  const { success, data, error } = Annotation.get.input.safeParse({ id });
   if (!success) {
     return {
       ok: false,

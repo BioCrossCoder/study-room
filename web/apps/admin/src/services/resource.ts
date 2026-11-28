@@ -4,7 +4,6 @@ import { db } from "@/infra/db";
 import { bookmark, library, resource } from "@/models/orm";
 import { Resource } from "api";
 import { wrapError } from "common";
-import { ListResult } from "./utils";
 import { eq, inArray, operators } from "drizzle-orm";
 import type { Operators, SQL } from "drizzle-orm";
 import { err, ok, Result, ResultAsync } from "neverthrow";
@@ -15,8 +14,8 @@ import { buildOrder, buildTimeFilter, pager } from "./utils";
 export const ResourceService = { create, update, remove, get, list };
 
 async function create(
-  data: z.infer<typeof Resource.create>,
-): Promise<Result<string[], Error>> {
+  data: z.infer<typeof Resource.create.input>,
+): Promise<Result<z.infer<typeof Resource.create.output>, Error>> {
   const createAt = new Date();
   const ids = new Array<string>();
   const values = data.map((item) => {
@@ -37,8 +36,8 @@ async function create(
 }
 
 async function update(
-  data: z.infer<typeof Resource.update>,
-): Promise<Result<null, Error>> {
+  data: z.infer<typeof Resource.update.input>,
+): Promise<Result<z.infer<typeof Resource.update.output>, Error>> {
   const { id, ...values } = data;
   const result = await ResultAsync.fromPromise(
     db
@@ -51,8 +50,8 @@ async function update(
 }
 
 async function remove(
-  ids: z.infer<typeof Resource.delete>,
-): Promise<Result<null, Error>> {
+  ids: z.infer<typeof Resource.delete.input>,
+): Promise<Result<z.infer<typeof Resource.delete.output>, Error>> {
   const result = await ResultAsync.fromPromise(
     db.delete(resource).where(inArray(resource.id, ids)),
     wrapError,
@@ -60,15 +59,8 @@ async function remove(
   return result.isOk() ? ok(null) : err(result.error);
 }
 
-async function get(where: z.infer<typeof Resource.get>): Promise<
-  Result<
-    | (typeof resource.$inferSelect & {
-        library: typeof library.$inferSelect | null;
-        bookmark: typeof bookmark.$inferSelect | null;
-      })
-    | null,
-    Error
-  >
+async function get(where: z.infer<typeof Resource.get.input>): Promise<
+  Result<z.infer<typeof Resource.get.output> | null, Error>
 > {
   const result = await ResultAsync.fromPromise(
     db.query.resource.findFirst({
@@ -83,15 +75,8 @@ async function get(where: z.infer<typeof Resource.get>): Promise<
   return result.isOk() ? ok(result.value ?? null) : err(result.error);
 }
 
-async function list(params: z.infer<typeof Resource.list>): Promise<
-  Result<
-    ListResult<
-      typeof resource.$inferSelect & {
-        library: typeof library.$inferSelect | null;
-      }
-    >,
-    Error
-  >
+async function list(params: z.infer<typeof Resource.list.input>): Promise<
+  Result<z.infer<typeof Resource.list.output>, Error>
 > {
   const { filter, sort, pagination } = params;
   const RAW = buildWhere(filter);
@@ -113,7 +98,7 @@ async function list(params: z.infer<typeof Resource.list>): Promise<
   return result.isOk() ? ok(result.value) : err(result.error);
 }
 
-function buildWhere(filter: z.infer<typeof Resource.list>["filter"]) {
+function buildWhere(filter: z.infer<typeof Resource.list.input>["filter"]) {
   return (table: typeof resource, { and, or, eq, like }: Operators) => {
     const conditions = new Array<SQL | undefined>();
     for (const param of filter ?? []) {

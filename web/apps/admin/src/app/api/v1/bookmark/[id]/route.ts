@@ -18,7 +18,7 @@ export async function GET(
   }
 
   const { id } = await ctx.params;
-  const { success, data, error } = Bookmark.get.safeParse({ id });
+  const { success, data, error } = Bookmark.get.input.safeParse({ id });
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },
@@ -53,7 +53,7 @@ export async function DELETE(
   }
 
   const { id } = await ctx.params;
-  const { success, data, error } = Bookmark.delete.safeParse([id]);
+  const { success, data, error } = Bookmark.delete.input.safeParse([id]);
   if (!success) {
     return Response.json(
       { error: treeifyError(error) },
@@ -89,7 +89,7 @@ export async function PUT(
     return Response.json({ error }, { status });
   }
 
-  const { success, data, error } = Bookmark.update.safeParse({
+  const { success, data, error } = Bookmark.update.input.safeParse({
     ...body.value,
     id,
   });

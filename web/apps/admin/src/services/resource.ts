@@ -37,7 +37,7 @@ async function create(
 
 async function update(
   data: z.infer<typeof Resource.update.input>,
-): Promise<Result<z.infer<typeof Resource.update.output>, Error>> {
+): Promise<Result<null, Error>> {
   const { id, ...values } = data;
   const result = await ResultAsync.fromPromise(
     db
@@ -51,7 +51,7 @@ async function update(
 
 async function remove(
   ids: z.infer<typeof Resource.delete.input>,
-): Promise<Result<z.infer<typeof Resource.delete.output>, Error>> {
+): Promise<Result<null, Error>> {
   const result = await ResultAsync.fromPromise(
     db.delete(resource).where(inArray(resource.id, ids)),
     wrapError,

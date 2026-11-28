@@ -37,7 +37,7 @@ async function create(
 
 async function update(
   data: z.infer<typeof Summary.update.input>,
-): Promise<Result<z.infer<typeof Summary.update.output>, Error>> {
+): Promise<Result<null, Error>> {
   const { id, content } = data;
   const values = {
     content,
@@ -52,7 +52,7 @@ async function update(
 
 async function remove(
   ids: z.infer<typeof Summary.delete.input>,
-): Promise<Result<z.infer<typeof Summary.delete.output>, Error>> {
+): Promise<Result<null, Error>> {
   const result = await ResultAsync.fromPromise(
     db.delete(summary).where(inArray(summary.id, ids)),
     wrapError,

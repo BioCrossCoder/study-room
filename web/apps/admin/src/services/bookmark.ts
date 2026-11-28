@@ -37,7 +37,7 @@ async function create(
 
 async function update(
   data: z.infer<typeof Bookmark.update.input>,
-): Promise<Result<z.infer<typeof Bookmark.update.output>, Error>> {
+): Promise<Result<null, Error>> {
   const { id, xpath, offset } = data;
   const values = {
     xpath,
@@ -53,7 +53,7 @@ async function update(
 
 async function remove(
   ids: z.infer<typeof Bookmark.delete.input>,
-): Promise<Result<z.infer<typeof Bookmark.delete.output>, Error>> {
+): Promise<Result<null, Error>> {
   const result = await ResultAsync.fromPromise(
     db.transaction(async (tx) => {
       await tx

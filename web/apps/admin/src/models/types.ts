@@ -1,6 +1,5 @@
+import { annotationTypes, sort, time } from "api";
 import type { z } from "zod";
-import { sort, time } from "./api";
-import { annotationTypes } from "./enums";
 
 export type Sort = z.infer<typeof sort>[number];
 

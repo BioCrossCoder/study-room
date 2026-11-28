@@ -1,7 +1,7 @@
 import { requireToken } from "@/app/api/utils/auth";
 import { isUniqueViolation } from "@/app/api/utils/db-error";
 import { readJsonBody } from "@/app/api/utils/request";
-import { Bookmark } from "@/models/api";
+import { Bookmark } from "api";
 import { BookmarkService } from "@/services/bookmark";
 import { getReasonPhrase, StatusCodes } from "http-status-codes";
 import { serializeError } from "serialize-error";

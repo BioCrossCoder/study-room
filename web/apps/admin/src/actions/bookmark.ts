@@ -2,7 +2,7 @@
 
 import { readListQuery, type ListQuery } from "@/common/filter";
 import { requireSession } from "@/infra/auth";
-import { Bookmark } from "@/models/api";
+import { Bookmark } from "api";
 import { BookmarkService } from "@/services/bookmark";
 import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";

@@ -2,7 +2,7 @@ import { requireToken } from "@/app/api/utils/auth";
 import { isUniqueViolation } from "@/app/api/utils/db-error";
 import { readJsonBody } from "@/app/api/utils/request";
 import { readListQueryStrict } from "@/common/filter";
-import { Annotation } from "@/models/api";
+import { Annotation } from "api";
 import { AnnotationService } from "@/services/annotation";
 import { getReasonPhrase, StatusCodes } from "http-status-codes";
 import { NextRequest } from "next/server";

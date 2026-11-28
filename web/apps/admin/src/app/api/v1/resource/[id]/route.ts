@@ -1,7 +1,7 @@
 import { requireToken } from "@/app/api/utils/auth";
 import { isUniqueViolation } from "@/app/api/utils/db-error";
 import { readJsonBody } from "@/app/api/utils/request";
-import { Resource } from "@/models/api";
+import { Resource } from "api";
 import { ResourceService } from "@/services/resource";
 import { getReasonPhrase, StatusCodes } from "http-status-codes";
 import { serializeError } from "serialize-error";

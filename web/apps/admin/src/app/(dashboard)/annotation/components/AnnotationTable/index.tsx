@@ -2,7 +2,7 @@
 
 import type { annotation } from "@/models/orm";
 import type { Sort } from "@/models/types";
-import { annotationTypes } from "@/models/enums";
+import { annotationTypes } from "api";
 import { removeAnnotation } from "@/actions/annotation";
 import { Table } from "@heroui/react";
 import { ClippedText } from "@/components/ClippedText";

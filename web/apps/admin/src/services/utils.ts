@@ -1,4 +1,4 @@
-import { pagination, time } from "@/models/api";
+import { pagination, time } from "api";
 import {
   and,
   asc,

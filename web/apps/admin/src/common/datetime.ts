@@ -1,6 +1,6 @@
-import { time } from "@/models/api";
 import type { DateValue } from "@internationalized/date";
 import { Time, fromDate, toCalendarDateTime } from "@internationalized/date";
+import { time } from "api";
 import { formatTimeZoneLabel } from "common";
 import { z } from "zod";
 

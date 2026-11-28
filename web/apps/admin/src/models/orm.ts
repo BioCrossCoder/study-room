@@ -12,7 +12,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 import { defineRelations } from "drizzle-orm";
-import { annotationTypes } from "./enums";
+import { annotationTypes } from "api";
 
 const id = uuid("id").primaryKey();
 const name = varchar({ length: 100 }).notNull().unique();

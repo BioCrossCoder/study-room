@@ -1,7 +1,7 @@
 "use client";
 
 import { Button, Card } from "@heroui/react";
-import { authClient } from "api";
+import { authClient } from "@/infra/auth-client";
 import { ImageOff } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";

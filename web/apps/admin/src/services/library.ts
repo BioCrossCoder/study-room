@@ -1,8 +1,8 @@
 import "server-only";
 
 import { db } from "@/infra/db";
-import { Library } from "@/models/api";
 import { library, resource } from "@/models/orm";
+import { Library } from "api";
 import { wrapError } from "common";
 import { ListResult } from "./utils";
 import { eq, inArray, operators } from "drizzle-orm";

@@ -2,7 +2,7 @@
 
 import { readListQuery, type ListQuery } from "@/common/filter";
 import { requireSession } from "@/infra/auth";
-import { idList, Library, url as urlSchema } from "@/models/api";
+import { idList, Library, url as urlSchema } from "api";
 import type { WebMetadata } from "@/models/infra";
 import { LibraryService } from "@/services/library";
 import { MetadataService } from "@/services/metadata";

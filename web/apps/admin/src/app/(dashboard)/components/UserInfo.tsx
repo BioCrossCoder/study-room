@@ -1,13 +1,13 @@
 "use client";
 
 import { Avatar, Button, Label } from "@heroui/react";
-import { authClient } from "api";
+import { authClient } from "@/infra/auth-client";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export function UserInfo() {
   const router = useRouter();
-  const { data } = authClient.useSession();
+  const { data } = authClient.useSession()
   const user = data?.user;
 
   const signOut = () =>

@@ -2,7 +2,7 @@
 
 import type { AnnotationType } from "@/models/types";
 import { EnumMultiFilter } from "@/components/EnumMultiFilter";
-import { annotationTypes } from "@/models/enums";
+import { annotationTypes } from "api";
 import { TypeIcon } from "./TypeIcon";
 
 export function TypeFilter({

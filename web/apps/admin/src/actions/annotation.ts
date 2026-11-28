@@ -2,7 +2,7 @@
 
 import { readListQuery, type ListQuery } from "@/common/filter";
 import { requireSession } from "@/infra/auth";
-import { Annotation } from "@/models/api";
+import { Annotation } from "api";
 import { AnnotationService } from "@/services/annotation";
 import type { ActionResult, ServiceValue } from "./utils";
 import { prettifyError } from "zod";

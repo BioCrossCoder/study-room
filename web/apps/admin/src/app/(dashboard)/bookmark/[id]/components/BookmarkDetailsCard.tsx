@@ -42,16 +42,22 @@ export function BookmarkDetailsCard({
       </Card.Header>
       <Card.Content>
         <div className="grid gap-3 @2xl:grid-cols-2 @7xl:grid-cols-4">
-          <div className="@7xl:col-span-2">
+          <div>
             <Description>Created</Description>
             <Typography.Paragraph size="sm">
               <DateField value={item.createAt} />
             </Typography.Paragraph>
           </div>
-          <div className="@7xl:col-span-2">
+          <div>
             <Description>Updated</Description>
             <Typography.Paragraph size="sm">
               <DateField value={item.updateAt} />
+            </Typography.Paragraph>
+          </div>
+          <div>
+            <Description>Timestamp</Description>
+            <Typography.Paragraph size="sm">
+              {item.timestamp ?? "-"}
             </Typography.Paragraph>
           </div>
           <div className="min-w-0 @2xl:col-span-2 @7xl:col-span-4">

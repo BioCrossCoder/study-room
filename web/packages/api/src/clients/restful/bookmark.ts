@@ -79,10 +79,11 @@ export class BookmarkClient extends Client {
     if (!success) {
       return err(error);
     }
-    const request = new Request(this.endpoint(`/bookmark/${data.id}`), {
+    const { id: bookmarkId, xpath, offset, timestamp } = data;
+    const request = new Request(this.endpoint(`/bookmark/${bookmarkId}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ xpath: data.xpath, offset: data.offset }),
+      body: JSON.stringify({ xpath, offset, timestamp }),
     });
     return await this.executeNoContent(request);
   }

@@ -79,10 +79,11 @@ export class LibraryClient extends Client {
     if (!success) {
       return err(error);
     }
-    const request = new Request(this.endpoint(`/library/${data.id}`), {
+    const { id: libraryId, name, description } = data;
+    const request = new Request(this.endpoint(`/library/${libraryId}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: data.name, description: data.description }),
+      body: JSON.stringify({ name, description }),
     });
     return await this.executeNoContent(request);
   }

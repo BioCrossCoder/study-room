@@ -61,6 +61,12 @@ export function AnnotationDetailsCard({
             <Description>Type</Description>
             <Typography.Paragraph size="sm">{item.type}</Typography.Paragraph>
           </div>
+          <div>
+            <Description>Timestamp</Description>
+            <Typography.Paragraph size="sm">
+              {item.timestamp ?? "-"}
+            </Typography.Paragraph>
+          </div>
           <div className="min-w-0 @2xl:col-span-2 @7xl:col-span-4">
             <div className="flex items-center gap-2">
               <Description>Path</Description>

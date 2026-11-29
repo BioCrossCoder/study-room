@@ -9,17 +9,20 @@ import {
   resourceRow,
   sort,
   time,
+  timestamp,
   url,
   xpath,
 } from "./common";
 
 export const Bookmark = {
   create: {
-    input: z.array(z.object({ url, xpath, offset })).min(1),
+    input: z
+      .array(z.object({ url, xpath, offset, timestamp: timestamp.nullable() }))
+      .min(1),
     output: idList,
   },
   update: {
-    input: z.object({ id, xpath, offset }),
+    input: z.object({ id, xpath, offset, timestamp: timestamp.nullable() }),
   },
   delete: {
     input: z.array(id).min(1),

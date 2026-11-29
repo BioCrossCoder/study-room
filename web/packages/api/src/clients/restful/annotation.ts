@@ -79,11 +79,11 @@ export class AnnotationClient extends Client {
     if (!success) {
       return err(error);
     }
-    const { id: annotationId, content, type } = data;
+    const { id: annotationId, content, type, timestamp } = data;
     const request = new Request(this.endpoint(`/annotation/${annotationId}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content, type }),
+      body: JSON.stringify({ content, type, timestamp }),
     });
     return await this.executeNoContent(request);
   }

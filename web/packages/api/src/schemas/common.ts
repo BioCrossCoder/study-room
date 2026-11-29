@@ -9,6 +9,7 @@ export const description = z.string().nonempty();
 export const nullableId = z.uuid().nullable();
 export const xpath = z.string().nonempty();
 export const offset = z.int().nonnegative();
+export const timestamp = z.int().nonnegative();
 export const start = z.string().nonempty();
 export const end = z.string().nonempty();
 export const content = z.string().nonempty();
@@ -48,7 +49,12 @@ export const listOutput = <T extends z.ZodType>(row: T) =>
   z.object({ list: z.array(row), count: z.number().int().nonnegative() });
 
 export const libraryFields = z.object({ name, url, description });
-export const bookmarkFields = z.object({ url, xpath, offset });
+export const bookmarkFields = z.object({
+  url,
+  xpath,
+  offset,
+  timestamp: timestamp.nullable(),
+});
 export const annotationFields = z.object({
   url,
   start,
@@ -57,6 +63,7 @@ export const annotationFields = z.object({
   endOffset: offset,
   content,
   type: z.enum(annotationTypes),
+  timestamp: timestamp.nullable(),
 });
 export const summaryFields = z.object({ url, content });
 export const resourceFields = z.object({

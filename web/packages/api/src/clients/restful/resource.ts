@@ -79,15 +79,11 @@ export class ResourceClient extends Client {
     if (!success) {
       return err(error);
     }
-    const request = new Request(this.endpoint(`/resource/${data.id}`), {
+    const { id: resourceId, name, description, libraryId, bookmarkId } = data;
+    const request = new Request(this.endpoint(`/resource/${resourceId}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: data.name,
-        description: data.description,
-        libraryId: data.libraryId,
-        bookmarkId: data.bookmarkId,
-      }),
+      body: JSON.stringify({ name, description, libraryId, bookmarkId }),
     });
     return await this.executeNoContent(request);
   }

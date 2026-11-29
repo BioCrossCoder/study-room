@@ -38,10 +38,11 @@ async function create(
 async function update(
   data: z.infer<typeof Bookmark.update.input>,
 ): Promise<Result<null, Error>> {
-  const { id, xpath, offset } = data;
+  const { id, xpath, offset, timestamp } = data;
   const values = {
     xpath,
     offset,
+    timestamp,
     updateAt: new Date(),
   };
   const result = await ResultAsync.fromPromise(

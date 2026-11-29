@@ -38,10 +38,11 @@ async function create(
 async function update(
   data: z.infer<typeof Annotation.update.input>,
 ): Promise<Result<null, Error>> {
-  const { id, content, type } = data;
+  const { id, content, type, timestamp } = data;
   const values = {
     content,
     type,
+    timestamp,
     updateAt: new Date(),
   };
   const result = await ResultAsync.fromPromise(

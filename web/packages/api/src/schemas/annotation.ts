@@ -12,6 +12,7 @@ import {
   sort,
   start,
   time,
+  timestamp,
   url,
 } from "./common";
 
@@ -29,13 +30,19 @@ export const Annotation = {
           endOffset: offset,
           content,
           type: annotationType,
+          timestamp: timestamp.nullable(),
         }),
       )
       .min(1),
     output: idList,
   },
   update: {
-    input: z.object({ id, content, type: annotationType }),
+    input: z.object({
+      id,
+      content,
+      type: annotationType,
+      timestamp: timestamp.nullable(),
+    }),
   },
   delete: {
     input: z.array(id).min(1),

@@ -79,10 +79,11 @@ export class SummaryClient extends Client {
     if (!success) {
       return err(error);
     }
-    const request = new Request(this.endpoint(`/summary/${data.id}`), {
+    const { id: summaryId, content } = data;
+    const request = new Request(this.endpoint(`/summary/${summaryId}`), {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: data.content }),
+      body: JSON.stringify({ content }),
     });
     return await this.executeNoContent(request);
   }

@@ -4,4 +4,5 @@ export const annotationTypes = [
   "insert",
   "remove",
   "explain",
+  "video",
 ] as const;

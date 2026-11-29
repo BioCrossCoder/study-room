@@ -8,6 +8,7 @@ import {
   ArrowRightToLine,
   MessageSquareText,
   Minus,
+  Video,
 } from "lucide-react";
 
 const TYPE_ICONS = {
@@ -16,6 +17,7 @@ const TYPE_ICONS = {
   insert: ArrowLeftToLine,
   remove: Minus,
   explain: MessageSquareText,
+  video: Video,
 } satisfies Record<AnnotationType, LucideIcon>;
 
 export function TypeIcon({ type }: { type: AnnotationType }) {

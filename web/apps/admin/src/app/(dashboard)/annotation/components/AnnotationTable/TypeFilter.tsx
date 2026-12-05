@@ -1,9 +1,8 @@
 "use client";
 
-import type { AnnotationType } from "@/models/types";
 import { EnumMultiFilter } from "@/components/EnumMultiFilter";
-import { annotationTypes } from "api";
-import { TypeIcon } from "./TypeIcon";
+import { annotationTypes, type AnnotationType } from "api";
+import { TypeIcon } from "ui";
 
 export function TypeFilter({
   value,

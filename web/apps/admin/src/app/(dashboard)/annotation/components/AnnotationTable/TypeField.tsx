@@ -1,8 +1,8 @@
 "use client";
 
-import type { AnnotationType } from "@/models/types";
 import { Tooltip } from "@heroui/react";
-import { TypeIcon } from "./TypeIcon";
+import type { AnnotationType } from "api";
+import { TypeIcon } from "ui";
 
 export function TypeField({ type }: { type: AnnotationType }) {
   return (

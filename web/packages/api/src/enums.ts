@@ -6,3 +6,5 @@ export const annotationTypes = [
   "explain",
   "video",
 ] as const;
+
+export type AnnotationType = (typeof annotationTypes)[number];

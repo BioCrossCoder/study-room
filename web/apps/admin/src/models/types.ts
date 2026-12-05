@@ -1,4 +1,4 @@
-import { annotationTypes, sort, time } from "api";
+import { sort, time } from "api";
 import type { z } from "zod";
 
 export type Sort = z.infer<typeof sort>[number];
@@ -9,8 +9,6 @@ export type Resource =
   | "bookmark"
   | "annotation"
   | "summary";
-
-export type AnnotationType = (typeof annotationTypes)[number];
 
 export type TimeFilter = z.infer<typeof time>;
 

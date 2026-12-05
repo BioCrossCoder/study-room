@@ -1,6 +1,4 @@
-"use client";
-
-import type { AnnotationType } from "@/models/types";
+import type { AnnotationType } from "api/src/enums";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeftRight,

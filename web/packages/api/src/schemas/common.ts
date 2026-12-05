@@ -13,6 +13,7 @@ export const timestamp = z.int().nonnegative();
 export const start = z.string().nonempty();
 export const end = z.string().nonempty();
 export const content = z.string().nonempty();
+export const annotationType = z.enum(annotationTypes);
 
 // multiple conditions combine as `or` in array, `and` in object
 export const time = z.array(
@@ -62,7 +63,7 @@ export const annotationFields = z.object({
   end,
   endOffset: offset,
   content,
-  type: z.enum(annotationTypes),
+  type: annotationType,
   timestamp: timestamp.nullable(),
 });
 export const summaryFields = z.object({ url, content });

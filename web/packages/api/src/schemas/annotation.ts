@@ -1,7 +1,7 @@
-import { annotationTypes } from "../enums";
 import z from "zod";
 import {
   annotationRow,
+  annotationType,
   content,
   end,
   id,
@@ -15,8 +15,6 @@ import {
   timestamp,
   url,
 } from "./common";
-
-const annotationType = z.enum(annotationTypes);
 
 export const Annotation = {
   create: {

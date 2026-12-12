@@ -9,8 +9,9 @@ Maintain rules only in this file; do not duplicate but quote them elsewhere.
 
 ## React
 
-- Prefer newer hooks.
+- Prefer newer hooks, APIs, and syntax.
 - Do not use unnecessary caching hooks such as `useMemo` and `useCallback`.
+- Do not wrap `useContext` in a custom hook; use `use(Context)` directly where needed.
 
 ## Components and Styling
 

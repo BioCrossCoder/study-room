@@ -1,25 +1,17 @@
-"use client";
-
 import { Avatar, Button, Label } from "@heroui/react";
-import { authClient } from "@/infra/auth-client";
 import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
 
-export function UserInfo() {
-  const router = useRouter();
-  const { data } = authClient.useSession()
-  const user = data?.user;
-
-  const signOut = () =>
-    authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          router.push("/login");
-          router.refresh();
-        },
-      },
-    });
-
+export function UserInfo({
+  user,
+  onSignOut,
+}: {
+  user: {
+    name?: string | null;
+    email?: string | null;
+    image?: string | null;
+  } | null;
+  onSignOut: () => void;
+}) {
   return (
     <div className="flex items-center gap-3 p-4">
       <Avatar color="accent">
@@ -37,7 +29,7 @@ export function UserInfo() {
         size="sm"
         variant="ghost"
         aria-label="Sign out"
-        onPress={signOut}
+        onPress={onSignOut}
       >
         <LogOut />
       </Button>

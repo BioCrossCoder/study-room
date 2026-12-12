@@ -1,19 +1,20 @@
 "use client";
 
-import { UserInfo } from "@/app/(dashboard)/components/UserInfo";
 import { ROUTES } from "@/common/routes";
 import { useAppHistory } from "@/hooks/useAppHistory";
 import { usePathSegments } from "@/hooks/usePathSegments";
+import { authClient } from "@/infra/auth-client";
 import { Breadcrumbs, Button, Label, ListBox, Toast } from "@heroui/react";
 import { ArrowLeft, ArrowRight, PanelLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { COMPACT_MEDIA, useMediaQuery } from "ui";
+import { COMPACT_MEDIA, UserInfo, useMediaQuery } from "ui";
 
 export default function DashboardLayout({ children }: LayoutProps<"/">) {
   const router = useRouter();
   const navigation = useAppHistory();
   const segments = usePathSegments();
+  const { data: session } = authClient.useSession();
   const [expanded, setExpanded] = useState(true);
   const [floating, setFloating] = useState(false);
   const isCompact = useMediaQuery(COMPACT_MEDIA);
@@ -49,6 +50,16 @@ export default function DashboardLayout({ children }: LayoutProps<"/">) {
     }
   };
 
+  const signOut = () =>
+    authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          router.push("/login");
+          router.refresh();
+        },
+      },
+    });
+
   return (
     <div className="h-dvh flex overflow-hidden">
       <Toast.Provider placement="bottom" />
@@ -64,7 +75,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/">) {
           floating ? "max-md:translate-x-0" : "max-md:-translate-x-full",
         ].join(" ")}
       >
-        <UserInfo />
+        <UserInfo user={session?.user ?? null} onSignOut={signOut} />
         <nav className="flex-1 overflow-y-auto">
           <ListBox
             aria-label="Dashboard navigation"

@@ -22,3 +22,9 @@ Maintain rules only in this file; do not duplicate but quote them elsewhere.
 ## Error Handling
 
 - Prefer the utilities provided by `neverthrow` for functions that may throw, instead of using `try-catch` directly.
+
+## Scope of Changes
+
+- Do not modify build or dependency configuration that the user did not mention, including `package.json`, lockfiles, `tsconfig*.json`, Vite and other bundler/framework configs.
+- Do not modify README or other documentation files that the user did not mention.
+

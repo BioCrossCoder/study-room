@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
-import { LinkRouterProvider } from "../contexts/LinkRouterProvider";
+import { UiRouterProvider } from "../contexts/UiRouterProvider";
 
 export const metadata: Metadata = {
   title: "Study Room",
@@ -13,7 +13,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <LinkRouterProvider>{children}</LinkRouterProvider>
+          <UiRouterProvider>{children}</UiRouterProvider>
         </ThemeProvider>
       </body>
     </html>

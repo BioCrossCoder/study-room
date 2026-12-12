@@ -1,9 +1,1 @@
 @import "ui/src/assets/style.css";
-
-@theme {
-  --breakpoint-xs: 30rem;
-  --container-8xl: 96rem;
-  --container-9xl: 100rem;
-  --container-toolbar-sm: 40rem;
-  --container-toolbar-md: 52rem;
-}

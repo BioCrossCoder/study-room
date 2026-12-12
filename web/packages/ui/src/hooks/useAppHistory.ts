@@ -3,8 +3,8 @@ import { useSyncExternalStore } from "react";
 let status: [boolean, boolean] = [false, false];
 
 function getStatus(): [boolean, boolean] {
-  const canGoBack = navigation.canGoBack;
-  const canGoForward = navigation.canGoForward;
+  const canGoBack = window.navigation?.canGoBack ?? false;
+  const canGoForward = window.navigation?.canGoForward ?? false;
   if (status[0] !== canGoBack || status[1] !== canGoForward) {
     status = [canGoBack, canGoForward];
   }
@@ -12,6 +12,10 @@ function getStatus(): [boolean, boolean] {
 }
 
 function subscribe(onStoreChange: () => void) {
+  const navigation = window.navigation;
+  if (!navigation) {
+    return () => {};
+  }
   let queued = false;
   const notify = () => {
     if (queued) {
@@ -39,8 +43,8 @@ export function useAppHistory() {
   );
   return {
     canGoBack,
-    back: () => navigation.back(),
     canGoForward,
-    forward: () => navigation.forward(),
+    back: () => window.navigation?.back(),
+    forward: () => window.navigation?.forward(),
   };
 }

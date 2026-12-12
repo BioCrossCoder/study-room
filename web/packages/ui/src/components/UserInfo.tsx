@@ -1,15 +1,17 @@
 import { Avatar, Button, Label } from "@heroui/react";
 import { LogOut } from "lucide-react";
 
+export type User = {
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+};
+
 export function UserInfo({
   user,
   onSignOut,
 }: {
-  user: {
-    name?: string | null;
-    email?: string | null;
-    image?: string | null;
-  } | null;
+  user: User | null;
   onSignOut: () => void;
 }) {
   return (

@@ -1,15 +1,14 @@
 "use client";
 
 import { UserInfo } from "@/app/(dashboard)/components/UserInfo";
-import { COMPACT_MEDIA } from "@/common/media";
 import { ROUTES } from "@/common/routes";
 import { useAppHistory } from "@/hooks/useAppHistory";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePathSegments } from "@/hooks/usePathSegments";
 import { Breadcrumbs, Button, Label, ListBox, Toast } from "@heroui/react";
 import { ArrowLeft, ArrowRight, PanelLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { COMPACT_MEDIA, useMediaQuery } from "ui";
 
 export default function DashboardLayout({ children }: LayoutProps<"/">) {
   const router = useRouter();

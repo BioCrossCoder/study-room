@@ -1,5 +1,17 @@
 import { useCallback, useSyncExternalStore } from "react";
-import { getMediaQuery } from "@/common/media";
+
+export const COMPACT_MEDIA = "(width < 48rem)";
+
+const queries = new Map<string, MediaQueryList>();
+
+function getMediaQuery(query: string) {
+  let media = queries.get(query);
+  if (!media) {
+    media = window.matchMedia(query);
+    queries.set(query, media);
+  }
+  return media;
+}
 
 export function useMediaQuery(query: string) {
   const subscribe = useCallback(

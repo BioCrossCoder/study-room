@@ -3,6 +3,18 @@
 This file is the single source of truth for project-level rules in this repository (`study-room/web`).
 Maintain rules only in this file; do not duplicate but quote them elsewhere.
 
+## Minimal Changes
+
+**Do not change code that changes neither behavior nor file organization.**
+**No behavior change and no file organization change means no edit.**
+**No behavior change and no file organization change means no edit — not even a small one.**
+
+- An edit qualifies only if it changes behavior (runtime or types) or changes file organization (add, delete, move, or rename files or packages).
+- Do not add UX or perceived-experience improvements — Suspense boundaries, scroll handling, transitions, loading states, and the like — unless the user explicitly asks for them.
+- Reformatting, comment churn, speculative abstractions, and "while I am here" cleanups never qualify.
+- Code that this change made dead, and errors caused by this change, are part of the change.
+- When unsure whether an edit is functional, do not make it.
+
 ## Comments
 
 - Do not write comments by default unless the user explicitly asks for them.

@@ -4,12 +4,18 @@ import type { resource } from "@/models/orm";
 import type { ResourceSort } from "api";
 import { removeResource } from "@/actions/resource";
 import { Table } from "@heroui/react";
-import { ClippedText } from "@/components/ClippedText";
 import { CopyableText } from "@/components/CopyableText";
 import { IdField } from "@/components/IdField";
 import { DeleteButton } from "../../components/DeleteButton";
 import { ViewButton } from "../../components/ViewButton";
-import { DateField, PaginationNav, SortButton, TableEmptyState, useListQuery } from "ui";
+import {
+  ClippedText,
+  DateField,
+  PaginationNav,
+  SortButton,
+  TableEmptyState,
+  useListQuery,
+} from "ui";
 import { LibraryFilter } from "./LibraryFilter";
 import { safeWrap } from "@/common/utils";
 

@@ -21,7 +21,7 @@
     "neverthrow": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router": "^7.18.7",
+    "react-router": "catalog:",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {

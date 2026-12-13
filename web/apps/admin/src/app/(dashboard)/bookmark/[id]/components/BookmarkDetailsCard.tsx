@@ -4,7 +4,7 @@ import type { bookmark } from "@/models/orm";
 import { removeBookmark } from "@/actions/bookmark";
 import { DeleteButton } from "@/app/(dashboard)/components/DeleteButton";
 import { Card, Description, Typography } from "@heroui/react";
-import { DateField } from "@/components/DateField";
+import { DateField } from "ui";
 import { LinkField } from "@/components/LinkField";
 import { safeWrap } from "@/common/utils";
 

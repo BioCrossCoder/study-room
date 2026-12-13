@@ -5,12 +5,11 @@ import type { Sort } from "api";
 import { removeBookmark } from "@/actions/bookmark";
 import { Table } from "@heroui/react";
 import { CopyableText } from "@/components/CopyableText";
-import { DateField } from "@/components/DateField";
 import { IdField } from "@/components/IdField";
 import { DeleteButton } from "../../components/DeleteButton";
 import { ViewButton } from "../../components/ViewButton";
 import { safeWrap } from "@/common/utils";
-import { PaginationNav, SortButton, TableEmptyState, useListQuery } from "ui";
+import { DateField, PaginationNav, SortButton, TableEmptyState, useListQuery } from "ui";
 
 export function BookmarkTable({
   items,

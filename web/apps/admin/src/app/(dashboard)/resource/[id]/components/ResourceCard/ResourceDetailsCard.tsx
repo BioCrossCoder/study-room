@@ -4,7 +4,7 @@ import { removeResource } from "@/actions/resource";
 import { DeleteButton } from "@/app/(dashboard)/components/DeleteButton";
 import { Button, Card, Description, Typography } from "@heroui/react";
 import { Pencil } from "lucide-react";
-import { DateField } from "@/components/DateField";
+import { DateField } from "ui";
 import { LinkField } from "@/components/LinkField";
 import type { ResourceDetail } from "./types";
 import { safeWrap } from "@/common/utils";

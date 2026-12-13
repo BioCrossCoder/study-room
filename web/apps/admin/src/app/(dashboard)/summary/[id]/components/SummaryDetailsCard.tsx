@@ -4,7 +4,7 @@ import type { summary } from "@/models/orm";
 import { removeSummary } from "@/actions/summary";
 import { DeleteButton } from "@/app/(dashboard)/components/DeleteButton";
 import { Card, Description, Typography } from "@heroui/react";
-import { DateField } from "@/components/DateField";
+import { DateField } from "ui";
 import { LinkField } from "@/components/LinkField";
 import { safeWrap } from "@/common/utils";
 

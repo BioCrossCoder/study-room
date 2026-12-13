@@ -5,7 +5,7 @@ import { removeLibrary } from "@/actions/library";
 import { DeleteButton } from "@/app/(dashboard)/components/DeleteButton";
 import { Button, Card, Description, Typography } from "@heroui/react";
 import { Pencil } from "lucide-react";
-import { DateField } from "@/components/DateField";
+import { DateField } from "ui";
 import { LinkField } from "@/components/LinkField";
 import { safeWrap } from "@/common/utils";
 

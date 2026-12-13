@@ -3,7 +3,7 @@
 import type { resource } from "@/models/orm";
 import { Table } from "@heroui/react";
 import { ClippedText } from "@/components/ClippedText";
-import { DateField } from "@/components/DateField";
+import { DateField } from "ui";
 import { IdField } from "@/components/IdField";
 import { ViewButton } from "../ViewButton";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { formatDateTime } from "common";
-import { useTimeZone } from "ui";
+import { useTimeZone } from "../hooks";
 
 export function DateField({ value }: { value: Date | null | undefined }) {
   const timeZone = useTimeZone();

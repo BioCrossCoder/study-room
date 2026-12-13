@@ -18,6 +18,7 @@
     "api": "workspace:*",
     "common": "workspace:*",
     "lucide-react": "catalog:",
+    "neverthrow": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "^7.18.7",

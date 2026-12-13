@@ -5,12 +5,12 @@ import type { Sort } from "api";
 import { annotationTypes } from "api";
 import { removeAnnotation } from "@/actions/annotation";
 import { Table } from "@heroui/react";
-import { CopyableText } from "@/components/CopyableText";
 import { IdField } from "@/components/IdField";
 import { DeleteButton } from "../../../components/DeleteButton";
 import { ViewButton } from "../../../components/ViewButton";
 import {
   ClippedText,
+  CopyableText,
   DateField,
   PaginationNav,
   SortButton,

@@ -4,12 +4,18 @@ import type { library } from "@/models/orm";
 import type { Sort } from "api";
 import { removeLibrary } from "@/actions/library";
 import { Table } from "@heroui/react";
-import { CopyableText } from "@/components/CopyableText";
 import { IdField } from "@/components/IdField";
 import { DeleteButton } from "../../components/DeleteButton";
 import { ViewButton } from "../../components/ViewButton";
 import { safeWrap } from "@/common/utils";
-import { DateField, PaginationNav, SortButton, TableEmptyState, useListQuery } from "ui";
+import {
+  CopyableText,
+  DateField,
+  PaginationNav,
+  SortButton,
+  TableEmptyState,
+  useListQuery,
+} from "ui";
 
 export function LibraryTable({
   items,

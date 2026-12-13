@@ -4,7 +4,7 @@ import { Button, toast } from "@heroui/react";
 import { Copy } from "lucide-react";
 import { ResultAsync } from "neverthrow";
 import { wrapError } from "common";
-import { ClippedText } from "ui";
+import { ClippedText } from "./ClippedText";
 
 export function CopyableText({ children }: { children: string }) {
   const copy = async () => {

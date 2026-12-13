@@ -4,12 +4,12 @@ import type { resource } from "@/models/orm";
 import type { ResourceSort } from "api";
 import { removeResource } from "@/actions/resource";
 import { Table } from "@heroui/react";
-import { CopyableText } from "@/components/CopyableText";
 import { IdField } from "@/components/IdField";
 import { DeleteButton } from "../../components/DeleteButton";
 import { ViewButton } from "../../components/ViewButton";
 import {
   ClippedText,
+  CopyableText,
   DateField,
   PaginationNav,
   SortButton,

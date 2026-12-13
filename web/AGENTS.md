@@ -24,8 +24,17 @@ Maintain rules only in this file; do not duplicate but quote them elsewhere.
 
 - Prefer the utilities provided by `neverthrow` for functions that may throw, instead of using `try-catch` directly.
 
+## Git Staging
+
+- Stage mechanical changes directly with `git add` after editing, without leaving them in the working tree:
+  - changes limited to import/export statements, identifier references, or renames;
+  - whole-file deletions;
+  - newly added index files that only re-export;
+  - newly added files that are logically identical to a deleted file, e.g. code moved to another package with only import path changes.
+
 ## Scope of Changes
 
-- Do not modify build or dependency configuration that the user did not mention, including `package.json`, lockfiles, `tsconfig*.json`, Vite and other bundler/framework configs.
+- Never modify build configuration, including `tsconfig*.json`, `vite.config.ts`, `wxt.config.ts` other bundler/framework configs.
+- Modify `package.json` only when necessary: adding a dependency or revising its version is allowed; removing a dependency on its own is not.
+- Modify the lockfile only by running `pnpm install` after a `package.json` change; never edit it by hand.
 - Do not modify README or other documentation files that the user did not mention.
-

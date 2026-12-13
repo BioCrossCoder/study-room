@@ -7,12 +7,11 @@ import { Table } from "@heroui/react";
 import { CopyableText } from "@/components/CopyableText";
 import { DateField } from "@/components/DateField";
 import { IdField } from "@/components/IdField";
-import { SortButton } from "@/components/SortButton";
 import { DeleteButton } from "../../components/DeleteButton";
 import { PaginationNav } from "../../../../components/PaginationNav";
 import { ViewButton } from "../../components/ViewButton";
 import { safeWrap } from "@/common/utils";
-import { TableEmptyState, useListQuery } from "ui";
+import { SortButton, TableEmptyState, useListQuery } from "ui";
 
 export function LibraryTable({
   items,

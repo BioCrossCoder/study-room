@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { use } from "react";
 import { type z } from "zod";
 import { TableDateFilter } from "../../../components/TableDateFilter";
-import { TableSearch } from "../../../components/TableSearch";
+import { TableSearch } from "ui";
 import { SummaryTable } from "./components/SummaryTable";
 
 const FIELDS = [{ id: "url", label: "URL" }] as const;

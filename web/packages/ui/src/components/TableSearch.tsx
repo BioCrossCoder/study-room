@@ -1,9 +1,9 @@
 "use client";
 
-import { useListQuery } from "ui";
 import { Button, ListBox, SearchField, Select } from "@heroui/react";
 import { Search } from "lucide-react";
 import { useState } from "react";
+import { useListQuery } from "../hooks";
 
 export function TableSearch<T extends string>({
   fields,

@@ -9,11 +9,10 @@ import { CopyableText } from "@/components/CopyableText";
 import { DateField } from "@/components/DateField";
 import { IdField } from "@/components/IdField";
 import { SortButton } from "@/components/SortButton";
-import { TableEmptyState } from "@/components/TableEmptyState";
 import { DeleteButton } from "../../components/DeleteButton";
 import { PaginationNav } from "../../../../components/PaginationNav";
 import { ViewButton } from "../../components/ViewButton";
-import { useListQuery } from "ui";
+import { TableEmptyState, useListQuery } from "ui";
 import { LibraryFilter } from "./LibraryFilter";
 import { safeWrap } from "@/common/utils";
 

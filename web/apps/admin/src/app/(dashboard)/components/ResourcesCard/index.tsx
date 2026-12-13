@@ -1,7 +1,7 @@
 import type { resource } from "@/models/orm";
 import { Card, Chip } from "@heroui/react";
 import { Folder } from "lucide-react";
-import { TableEmptyState } from "@/components/TableEmptyState";
+import { TableEmptyState } from "ui";
 import { ResourceTable } from "./ResourceTable";
 
 export function ResourcesCard({

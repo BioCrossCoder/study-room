@@ -3,6 +3,7 @@ export * from "./CopyableText";
 export * from "./DateField";
 export * from "./EnumMultiFilter";
 export * from "./EnumSelect";
+export * from "./IdField";
 export * from "./PaginationNav";
 export * from "./Sidebar";
 export * from "./SortButton";

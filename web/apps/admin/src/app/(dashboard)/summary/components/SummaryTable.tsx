@@ -4,13 +4,13 @@ import type { summary } from "@/models/orm";
 import type { Sort } from "api";
 import { removeSummary } from "@/actions/summary";
 import { Table } from "@heroui/react";
-import { IdField } from "@/components/IdField";
 import { DeleteButton } from "../../components/DeleteButton";
 import { ViewButton } from "../../components/ViewButton";
 import { safeWrap } from "@/common/utils";
 import {
   CopyableText,
   DateField,
+  IdField,
   PaginationNav,
   SortButton,
   TableEmptyState,

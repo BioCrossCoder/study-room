@@ -2,8 +2,7 @@
 
 import type { resource } from "@/models/orm";
 import { Table } from "@heroui/react";
-import { ClippedText, DateField } from "ui";
-import { IdField } from "@/components/IdField";
+import { ClippedText, DateField, IdField } from "ui";
 import { ViewButton } from "../ViewButton";
 
 export function ResourceTable({

@@ -1,8 +1,7 @@
 import type { DateValue } from "@internationalized/date";
 import { Time, fromDate, toCalendarDateTime } from "@internationalized/date";
-import { time } from "api";
+import type { TimeFilter } from "api";
 import { formatTimeZoneLabel } from "common";
-import { z } from "zod";
 
 export const LOCALE = "en-US";
 export const DAY_START = new Time(0, 0);
@@ -32,7 +31,7 @@ export function readTimeFilter(
 export function writeTimeFilter(
   range: TimeRange | null,
   timeZone: string,
-): z.infer<typeof time> | undefined {
+): TimeFilter | undefined {
   if (!range) {
     return undefined;
   }

@@ -13,6 +13,7 @@
   "dependencies": {
     "@heroui/react": "catalog:",
     "@heroui/styles": "catalog:",
+    "@internationalized/date": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "api": "workspace:*",
     "common": "workspace:*",

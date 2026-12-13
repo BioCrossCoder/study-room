@@ -1,4 +1,5 @@
 export * from "./EnumMultiFilter";
+export * from "./EnumSelect";
 export * from "./PaginationNav";
 export * from "./Sidebar";
 export * from "./SortButton";

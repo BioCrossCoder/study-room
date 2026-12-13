@@ -1,3 +1,5 @@
+"use client";
+
 import { useTheme } from "@heroui/react";
 import { useEffect } from "react";
 

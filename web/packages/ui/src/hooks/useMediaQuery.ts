@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useSyncExternalStore } from "react";
 
 export const COMPACT_MEDIA = "(width < 48rem)";

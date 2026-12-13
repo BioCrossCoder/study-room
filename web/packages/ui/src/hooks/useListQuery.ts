@@ -1,3 +1,5 @@
+"use client";
+
 import {
   DEFAULT_PAGE,
   DEFAULT_PAGE_SIZE,

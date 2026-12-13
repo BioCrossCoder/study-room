@@ -1,6 +1,6 @@
 "use server";
 
-import { readListQuery, type ListQuery } from "@/common/filter";
+import { readListQuery, type ListQuery } from "api";
 import { requireSession } from "@/infra/auth";
 import { Annotation } from "api";
 import { AnnotationService } from "@/services/annotation";

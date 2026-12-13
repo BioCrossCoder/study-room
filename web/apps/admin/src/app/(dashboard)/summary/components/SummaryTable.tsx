@@ -1,7 +1,7 @@
 "use client";
 
 import type { summary } from "@/models/orm";
-import type { Sort } from "@/models/types";
+import type { Sort } from "api";
 import { removeSummary } from "@/actions/summary";
 import { Table } from "@heroui/react";
 import { CopyableText } from "@/components/CopyableText";
@@ -13,7 +13,7 @@ import { DeleteButton } from "../../components/DeleteButton";
 import { PaginationNav } from "../../../../components/PaginationNav";
 import { ViewButton } from "../../components/ViewButton";
 import { safeWrap } from "@/common/utils";
-import { useListQuery } from "@/hooks/useListQuery";
+import { useListQuery } from "ui";
 
 export function SummaryTable({
   items,

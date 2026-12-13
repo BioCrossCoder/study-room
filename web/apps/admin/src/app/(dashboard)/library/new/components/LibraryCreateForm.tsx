@@ -1,7 +1,7 @@
 "use client";
 
 import { createLibrary, getLibraryMetadata } from "@/actions/library";
-import type { WebMetadata } from "@/models/infra";
+import type { WebMetadata } from "api";
 import {
   Button,
   Card,

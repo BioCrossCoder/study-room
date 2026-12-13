@@ -1,7 +1,7 @@
 "use client";
 
 import { createResource, getResourceMetadata } from "@/actions/resource";
-import type { WebMetadata } from "@/models/infra";
+import type { WebMetadata } from "api";
 import {
   Button,
   Card,

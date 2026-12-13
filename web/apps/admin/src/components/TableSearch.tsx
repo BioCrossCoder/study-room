@@ -1,6 +1,6 @@
 "use client";
 
-import { useListQuery } from "@/hooks/useListQuery";
+import { useListQuery } from "ui";
 import { Button, ListBox, SearchField, Select } from "@heroui/react";
 import { Search } from "lucide-react";
 import { useState } from "react";

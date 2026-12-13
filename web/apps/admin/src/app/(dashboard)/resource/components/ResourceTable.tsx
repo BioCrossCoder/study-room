@@ -1,7 +1,7 @@
 "use client";
 
 import type { resource } from "@/models/orm";
-import type { Sort } from "@/models/types";
+import type { ResourceSort } from "api";
 import { removeResource } from "@/actions/resource";
 import { Table } from "@heroui/react";
 import { ClippedText } from "@/components/ClippedText";
@@ -13,14 +13,9 @@ import { TableEmptyState } from "@/components/TableEmptyState";
 import { DeleteButton } from "../../components/DeleteButton";
 import { PaginationNav } from "../../../../components/PaginationNav";
 import { ViewButton } from "../../components/ViewButton";
-import { useListQuery } from "@/hooks/useListQuery";
+import { useListQuery } from "ui";
 import { LibraryFilter } from "./LibraryFilter";
 import { safeWrap } from "@/common/utils";
-
-type ResourceSort = {
-  field: Sort["field"] | "lastVisit";
-  direction: Sort["direction"];
-};
 
 export function ResourceTable({
   items,

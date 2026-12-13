@@ -1,9 +1,8 @@
 "use server";
 
-import { readListQuery, type ListQuery } from "@/common/filter";
+import { readListQuery, type ListQuery } from "api";
 import { requireSession } from "@/infra/auth";
-import { Resource, url as urlSchema } from "api";
-import type { WebMetadata } from "@/models/infra";
+import { Resource, url as urlSchema, type WebMetadata } from "api";
 import { MetadataService } from "@/services/metadata";
 import { ResourceService } from "@/services/resource";
 import type { ActionResult, ServiceValue } from "./utils";

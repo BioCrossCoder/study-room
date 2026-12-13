@@ -1,7 +1,7 @@
 import "server-only";
 
+import type { WebMetadata } from "api";
 import { fetchWebsiteMetadata } from "@/infra/metadata";
-import type { WebMetadata } from "@/models/infra";
 import type { Result } from "neverthrow";
 
 export const MetadataService = { get };

@@ -1,7 +1,6 @@
 import "server-only";
 
-import type { WebMetadata } from "@/models/infra";
-import { webMetadata } from "@/models/infra";
+import { webMetadata, type WebMetadata } from "api";
 import { wrapError } from "common";
 import type { Result } from "neverthrow";
 import { err, ok, ResultAsync } from "neverthrow";

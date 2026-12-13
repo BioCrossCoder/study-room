@@ -27,6 +27,12 @@ export const time = z.array(
   }),
 );
 
+export type TimeFilter = z.infer<typeof time>;
+
+export type TimestampFilter<T> = {
+  [K in keyof T as NonNullable<T[K]> extends TimeFilter ? K : never]: T[K];
+};
+
 // multiple fields combine with order in array
 const field = z.enum(["createAt", "updateAt", "id"]);
 const direction = z.enum(["asc", "desc"]);
@@ -34,6 +40,15 @@ export const sort = z.array(z.object({ field, direction }));
 export const resourceSort = z.array(
   z.object({ field: field.or(z.literal("lastVisit")), direction }),
 );
+
+export type Sort = z.infer<typeof sort>[number];
+
+export type ResourceSort = z.infer<typeof resourceSort>[number];
+
+export type TimestampFields<T> = readonly {
+  id: keyof TimestampFilter<T> & string;
+  label: string;
+}[];
 
 export const pagination = z.object({
   page: z.int().positive(),

@@ -1,6 +1,6 @@
 "use server";
 
-import { readListQuery, type ListQuery } from "@/common/filter";
+import { readListQuery, type ListQuery } from "api";
 import { requireSession } from "@/infra/auth";
 import { Bookmark } from "api";
 import { BookmarkService } from "@/services/bookmark";

@@ -1,13 +1,9 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import type { SortItem } from "common";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import type { PropsWithChildren } from "react";
-
-type SortItem = {
-  field: string;
-  direction: "asc" | "desc";
-};
 
 export function SortButton<T extends SortItem>({
   field,

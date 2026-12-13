@@ -1,4 +1,4 @@
-import type { AnnotationType } from "api/src/enums";
+import type { AnnotationType } from "api";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeftRight,

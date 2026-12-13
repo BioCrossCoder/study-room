@@ -1,7 +1,7 @@
 "use client";
 
 import type { annotation } from "@/models/orm";
-import type { Sort } from "@/models/types";
+import type { Sort } from "api";
 import { annotationTypes } from "api";
 import { removeAnnotation } from "@/actions/annotation";
 import { Table } from "@heroui/react";
@@ -14,7 +14,7 @@ import { TableEmptyState } from "@/components/TableEmptyState";
 import { DeleteButton } from "../../../components/DeleteButton";
 import { PaginationNav } from "../../../../../components/PaginationNav";
 import { ViewButton } from "../../../components/ViewButton";
-import { useListQuery } from "@/hooks/useListQuery";
+import { useListQuery } from "ui";
 import { TypeField } from "./TypeField";
 import { TypeFilter } from "./TypeFilter";
 import { UrlFilter } from "./UrlFilter";

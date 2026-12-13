@@ -1,6 +1,6 @@
 "use client";
 
-import { useListQuery } from "@/hooks/useListQuery";
+import { useListQuery } from "ui";
 import { Button, Pagination } from "@heroui/react";
 
 const sizeOptions = [10, 20, 50, 100] as const;

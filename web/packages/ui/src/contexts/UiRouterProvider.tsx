@@ -2,12 +2,13 @@
 
 import { RouterProvider } from "@heroui/react";
 import type { PropsWithChildren } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { useAppHistory } from "../hooks";
 import { UiRouterContext } from "./UiRouterContext";
 
 export function UiRouterProvider({ children }: PropsWithChildren) {
   const location = useLocation();
+  const [search] = useSearchParams();
   const navigate = useNavigate();
   const history = useAppHistory();
 
@@ -15,6 +16,7 @@ export function UiRouterProvider({ children }: PropsWithChildren) {
     <UiRouterContext
       value={{
         pathname: location.pathname,
+        search,
         navigate,
         ...history,
       }}

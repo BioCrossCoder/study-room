@@ -4,6 +4,7 @@ import { createContext } from "react";
 
 type UiRouter = {
   pathname: string;
+  search: URLSearchParams;
   navigate: (href: string) => void;
   canGoBack: boolean;
   canGoForward: boolean;

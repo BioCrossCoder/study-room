@@ -1,9 +1,9 @@
 "use server";
 
-import { readListQuery, type ListQuery } from "@/common/filter";
+import { readListQuery, type ListQuery } from "api";
 import { requireSession } from "@/infra/auth";
-import { idList, Library, url as urlSchema } from "api";
-import type { WebMetadata } from "@/models/infra";
+import { idList, Library, url as urlSchema, type WebMetadata } from "api";
+import type { ListResult } from "common";
 import { LibraryService } from "@/services/library";
 import { MetadataService } from "@/services/metadata";
 import type { ActionResult, ServiceValue } from "./utils";
@@ -111,9 +111,7 @@ export async function listLibraryOptions(
   keyword: string,
   page: number,
   size: number,
-): Promise<
-  ActionResult<{ list: { id: string; name: string }[]; count: number }>
-> {
+): Promise<ActionResult<ListResult<{ id: string; name: string }>>> {
   await requireSession();
   const { success, data, error } = Library.list.input.safeParse({
     filter: [{ name: keyword || undefined }],

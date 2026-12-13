@@ -10,7 +10,7 @@ import {
   writeTimeFilter,
 } from "@/common/datetime";
 import { formatTimeZoneLabel } from "common";
-import { useListQuery } from "@/hooks/useListQuery";
+import { useListQuery } from "ui";
 import { useTimeZone } from "@/hooks/useTimeZone";
 import {
   CalendarDateTime,

@@ -1,4 +1,5 @@
 import { pagination, time } from "api";
+import type { SortItem } from "common";
 import {
   and,
   asc,
@@ -55,18 +56,7 @@ export function pager(param: z.infer<typeof pagination>) {
   };
 }
 
-export type ListResult<T> = {
-  list: T[];
-  count: number;
-};
-
-export function buildOrder(
-  param: readonly {
-    field: string;
-    direction: "asc" | "desc";
-  }[],
-  fields: unknown,
-) {
+export function buildOrder(param: readonly SortItem[], fields: unknown) {
   const items = new Array<SQL>();
   const columns = fields as Record<string, SQLWrapper>;
   for (const { field, direction } of param) {

@@ -1,3 +1,4 @@
+import type { SortItem } from "common";
 import { err, ok, Result } from "neverthrow";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from "./list";
 
@@ -8,13 +9,13 @@ export type ListQuery = {
   size?: string;
 };
 
-export type ListQueryParams = {
+type ListQueryParams = {
   filter: Record<string, unknown>[];
-  sort: Record<string, unknown>[];
+  sort: SortItem[];
   pagination: { page: number; size: number };
 };
 
-export function parseListParam(
+function parseListParam(
   raw: string | null | undefined,
   name = "value",
 ): Result<Record<string, unknown>[], Error> {
@@ -41,7 +42,7 @@ export function safeParseJsonArray(
 export function readListQuery(params: ListQuery): ListQueryParams {
   return {
     filter: safeParseJsonArray(params.filter),
-    sort: safeParseJsonArray(params.sort),
+    sort: safeParseJsonArray(params.sort) as SortItem[],
     pagination: {
       page: Number.parseInt(params.page ?? DEFAULT_PAGE, 10),
       size: Number.parseInt(params.size ?? DEFAULT_PAGE_SIZE, 10),
@@ -65,7 +66,7 @@ export function readListQueryStrict(
   }
   return ok({
     filter: filter.value,
-    sort: sort.value,
+    sort: sort.value as SortItem[],
     pagination: {
       page: Number(params.page),
       size: Number(params.size),

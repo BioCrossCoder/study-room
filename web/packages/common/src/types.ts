@@ -16,3 +16,8 @@ export type ListResult<T> = {
   list: T[];
   count: number;
 };
+
+export type SortItem = {
+  field: string;
+  direction: "asc" | "desc";
+};

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Resource } from "@/models/types";
+import type { BusinessObject } from "@/models/types";
 import { Button } from "@heroui/react";
 import { Eye } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -9,7 +9,7 @@ export function ViewButton({
   resource,
   id,
 }: {
-  resource: Resource;
+  resource: BusinessObject;
   id: string;
 }) {
   const router = useRouter();

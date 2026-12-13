@@ -15,6 +15,7 @@
     "@heroui/styles": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "api": "workspace:*",
+    "common": "workspace:*",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

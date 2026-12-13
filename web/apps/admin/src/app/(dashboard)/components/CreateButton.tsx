@@ -4,9 +4,9 @@ import { Button } from "@heroui/react";
 import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import type { Resource } from "@/models/types";
+import type { BusinessObject } from "@/models/types";
 
-export function CreateButton({ resource }: { resource: Resource }) {
+export function CreateButton({ resource }: { resource: BusinessObject }) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const label = resource[0].toUpperCase() + resource.slice(1);

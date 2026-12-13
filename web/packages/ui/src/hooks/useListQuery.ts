@@ -1,19 +1,21 @@
-import { safeParseJsonArray } from "@/common/filter";
-import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, DEFAULT_SORT } from "@/common/list";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTransition } from "react";
+import {
+  DEFAULT_PAGE,
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_SORT,
+  safeParseJsonArray,
+} from "api";
+import type { SortItem } from "common";
+import { use, useTransition } from "react";
+import { UiRouterContext } from "../contexts";
 
-type SortItem = { field: string; direction: "asc" | "desc" };
-
-export function useListQuery<T extends SortItem>() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+export function useListQuery<T extends SortItem = SortItem>() {
+  const router = use(UiRouterContext)!;
   const [isPending, startTransition] = useTransition();
 
+  const searchParams = router.search;
   const filters = safeParseJsonArray(searchParams.get("filter"));
-  const base = (filters[0] ?? {}) as Record<string, unknown>;
-  const sort = JSON.parse(searchParams.get("sort") ?? "[]") as T[];
+  const base = filters[0] ?? {};
+  const sort = safeParseJsonArray(searchParams.get("sort")) as T[];
   const primary = sort[0] ?? (DEFAULT_SORT as T);
   const page = Number.parseInt(searchParams.get("page") ?? DEFAULT_PAGE, 10);
   const size = Number.parseInt(
@@ -28,10 +30,11 @@ export function useListQuery<T extends SortItem>() {
     const query = new URLSearchParams(searchParams);
     mutate(query);
     if (resetPage) {
-      query.set("page", "1");
+      query.set("page", DEFAULT_PAGE);
     }
+    const href = `${router.pathname}?${query.toString()}`;
     startTransition(() => {
-      router.push(`${pathname}?${query.toString()}`, { scroll: false });
+      router.navigate(href);
     });
   };
 

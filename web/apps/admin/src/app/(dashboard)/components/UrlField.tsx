@@ -1,7 +1,6 @@
 "use client";
 
-import { url as urlSchema } from "api";
-import type { WebMetadata } from "@/models/infra";
+import { url as urlSchema, type WebMetadata } from "api";
 import { Button, Input, Label, Spinner, TextField } from "@heroui/react";
 import { Import } from "lucide-react";
 import { useState } from "react";

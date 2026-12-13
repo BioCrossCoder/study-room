@@ -7,8 +7,7 @@ import type { TimestampFields } from "api";
 import { notFound } from "next/navigation";
 import { use } from "react";
 import { type z } from "zod";
-import { TableDateFilter } from "../../../components/TableDateFilter";
-import { TableSearch } from "ui";
+import { TableDateFilter, TableSearch } from "ui";
 import { CreateButton } from "../components/CreateButton";
 import { LibraryTable } from "./components/LibraryTable";
 

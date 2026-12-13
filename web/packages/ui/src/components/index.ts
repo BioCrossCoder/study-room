@@ -2,6 +2,7 @@ export * from "./EnumMultiFilter";
 export * from "./PaginationNav";
 export * from "./Sidebar";
 export * from "./SortButton";
+export * from "./TableDateFilter";
 export * from "./TableEmptyState";
 export * from "./TableSearch";
 export * from "./TypeIcon";

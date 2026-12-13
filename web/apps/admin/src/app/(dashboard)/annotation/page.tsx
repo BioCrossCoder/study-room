@@ -7,7 +7,7 @@ import type { TimestampFields } from "api";
 import { notFound } from "next/navigation";
 import { use } from "react";
 import { type z } from "zod";
-import { TableDateFilter } from "../../../components/TableDateFilter";
+import { TableDateFilter } from "ui";
 import { AnnotationTable } from "./components/AnnotationTable";
 
 type AnnotationFilter = z.infer<typeof Annotation.list.input>["filter"][number];

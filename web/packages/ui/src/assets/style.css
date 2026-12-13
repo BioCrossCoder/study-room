@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@source "../";
+
 @theme {
   --breakpoint-xs: 30rem;
   --container-8xl: 96rem;

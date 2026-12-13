@@ -1,4 +1,5 @@
 export * from "./ClippedText";
+export * from "./ConfirmDialog";
 export * from "./CopyableText";
 export * from "./DateField";
 export * from "./EnumMultiFilter";

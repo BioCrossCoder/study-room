@@ -23,7 +23,7 @@ import {
   useState,
 } from "react";
 import type { SyntheticEvent } from "react";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { ConfirmDialog } from "ui";
 import { DiscardButton } from "@/components/DiscardButton";
 import { safeWrap } from "@/common/utils";
 import { UrlField } from "../../../components/UrlField";

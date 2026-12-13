@@ -24,8 +24,7 @@ import {
 import type { SyntheticEvent } from "react";
 import { formatDateTime } from "common";
 import { safeWrap } from "@/common/utils";
-import { useTimeZone } from "ui";
-import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { ConfirmDialog, useTimeZone } from "ui";
 import { DiscardButton } from "@/components/DiscardButton";
 import type { ResourceDetail } from "./types";
 
